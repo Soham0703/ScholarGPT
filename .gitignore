@@ -1,0 +1,34 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Phase 0 benchmark artifacts / downloaded PDFs
+phase0_benchmark/test_pdfs/
+phase0_benchmark/.cache/
+
+# Local databases, uploads & indexes
+*.db
+*.sqlite
+*.sqlite3
+*.faiss
+*.pkl
+backend/data/
+data/
+logs/
+*.log
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+.vercel/

@@ -1,0 +1,1 @@
+"""ScholarGPT backend application package."""

@@ -1,0 +1,17 @@
+mode,question_id,category,answerable,multi_hop_triggered,strategy,hops_executed,targets_covered_at_5,targets_covered_at_10,total_targets,recall_at_5,recall_at_10,precision_at_5,mrr_at_10,ndcg_at_10,latency_ms
+single_pass,dev-01,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.2,0.5,0.6309,418.5
+single_pass,dev-02,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.2,1.0,1.0,363.69
+single_pass,dev-03,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.4,1.0,1.0,285.89
+single_pass,dev-04,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.6,1.0,1.0,303.62
+single_pass,dev-05,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.4,1.0,1.0,281.86
+single_pass,dev-06,comparison,True,False,single_hop,1,2,2,2,1.0,1.0,0.8,1.0,0.8772,274.11
+single_pass,dev-07,multi_hop,True,False,single_hop,1,1,1,2,0.5,0.5,0.2,1.0,0.6131,249.26
+single_pass,dev-08,unanswerable,False,False,single_hop,1,,,,,,,,,360.41
+multi_hop,dev-01,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.2,0.5,0.6309,297.74
+multi_hop,dev-02,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.2,1.0,1.0,377.92
+multi_hop,dev-03,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.4,1.0,1.0,375.88
+multi_hop,dev-04,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.6,1.0,1.0,339.35
+multi_hop,dev-05,single_hop,True,False,single_hop,1,1,1,1,1.0,1.0,0.4,1.0,1.0,301.03
+multi_hop,dev-06,comparison,True,True,decomposed_aspects,2,2,2,2,1.0,1.0,0.6,1.0,0.8503,572.42
+multi_hop,dev-07,multi_hop,True,True,bridge,2,1,2,2,0.5,1.0,0.2,1.0,0.8175,542.45
+multi_hop,dev-08,unanswerable,False,False,single_hop,1,,,,,,,,,318.57

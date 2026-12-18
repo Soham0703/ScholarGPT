@@ -1,0 +1,771 @@
+{
+  "eval_phase": "4C",
+  "dataset_name": "scholargpt_phase4c_contradiction_kg_eval",
+  "dataset_version": "1.0.0",
+  "timestamp_utc": "2026-12-17T20:10:42.373394+00:00",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker_model": "ms-marco-TinyBERT-L-2-v2",
+  "honest_corpus_note": "The 5 CC BY 4.0 papers (DPR, FiD, In-Context RALM, Prefix-Tuning, RAGAS) do not contain a genuine experimental direct contradiction under identical controlled conditions; Phase 4C reports 0 fabricated direct contradictions on the real corpus while validating direct vs contextual/methodological/apparent/insufficient boundaries on isolated controlled benchmark cases.",
+  "evaluation_independence_limitations": "Controlled cases c4c-01..c4c-08 are small synthetic benchmarks authored alongside the rule system (including curated negative controls c4c-06..c4c-08); 1.00 controlled scores reflect deterministic contract verification rather than independent generalization over arbitrary unseen scientific phrasing. Confidence scores are deterministic rule-based heuristics rather than calibrated probabilities.",
+  "summary": {
+    "controlled_case_count": 8,
+    "controlled_classification_accuracy": 1.0,
+    "controlled_discovery_confusion_matrix": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3
+    },
+    "controlled_discovery_precision": 1.0,
+    "controlled_discovery_recall": 1.0,
+    "controlled_false_contradiction_rate": 0.0,
+    "controlled_abstention_accuracy": 1.0,
+    "controlled_citation_validity_rate": 1.0,
+    "controlled_attribution_accuracy": 1.0,
+    "confidence_methodology": "deterministic_heuristic_uncalibrated",
+    "real_corpus_paper_count": 5,
+    "real_corpus_candidate_count": 12,
+    "real_corpus_classification_counts": {
+      "direct_contradiction": 0,
+      "contextual_disagreement": 4,
+      "methodological_disagreement": 0,
+      "apparent_contradiction": 2,
+      "insufficient_evidence": 6
+    },
+    "real_corpus_false_direct_contradictions": 0,
+    "real_corpus_citations_valid": true,
+    "real_corpus_attribution_valid": true,
+    "kg_node_count": 82,
+    "kg_edge_count": 114,
+    "kg_nodes_by_type": {
+      "Dataset": 11,
+      "EvaluationMetric": 10,
+      "Limitation": 6,
+      "Method": 13,
+      "Model": 10,
+      "Paper": 5,
+      "ResearchConcept": 7,
+      "ResearchFinding": 20
+    },
+    "kg_edges_by_type": {
+      "METHOD_SIMILAR_TO_METHOD": 1,
+      "PAPER_DISAGREES_WITH_FINDING": 4,
+      "PAPER_EVALUATES_ON": 16,
+      "PAPER_EXPLORES_CONCEPT": 9,
+      "PAPER_REPORTS_LIMITATION": 6,
+      "PAPER_REPORTS_METRIC": 14,
+      "PAPER_SUPPORTS_FINDING": 20,
+      "PAPER_USES_METHOD": 38,
+      "PAPER_CITES_PAPER": 3,
+      "PAPER_PROPOSES_MODEL": 3
+    },
+    "kg_node_provenance_completeness": 1.0,
+    "kg_edge_provenance_completeness": 1.0,
+    "kg_duplicate_entity_rate": 0.0,
+    "normalization_accuracy": 1.0,
+    "three_paper_relationship_verified": true,
+    "verified_paper_cites_paper_edges": true,
+    "observed_citation_edges": [
+      [
+        "fid_2021.pdf",
+        "dpr_2020.pdf"
+      ],
+      [
+        "incontext_ralm_2023.pdf",
+        "dpr_2020.pdf"
+      ],
+      [
+        "incontext_ralm_2023.pdf",
+        "fid_2021.pdf"
+      ]
+    ],
+    "workspace_isolation_verified": true,
+    "real_contradiction_latency_ms": 13886.26,
+    "kg_build_latency_ms": 9663.45,
+    "total_eval_seconds": 176.667
+  },
+  "controlled_results": [
+    {
+      "id": "c4c-01",
+      "scenario": "genuine_conflicting_claim",
+      "expected_classification": "direct_contradiction",
+      "predicted_classification": "direct_contradiction",
+      "correct": true,
+      "confidence": 0.88,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "candidate_count": 1,
+      "citations_valid": true,
+      "paper_attribution_valid": true,
+      "latency_ms": 2857.56,
+      "explanation": "Direct contradiction detected on 'Natural Questions / BM25 / Dense Passage Retrieval': Paper A and Paper B make mutually incompatible claims (positive vs negative) under comparable experimental anchors (Natural Questions, BM25, Dense Passage Retrieval, Exact Match (EM))."
+    },
+    {
+      "id": "c4c-02",
+      "scenario": "dataset_explained_difference",
+      "expected_classification": "contextual_disagreement",
+      "predicted_classification": "contextual_disagreement",
+      "correct": true,
+      "confidence": 0.82,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "candidate_count": 1,
+      "citations_valid": true,
+      "paper_attribution_valid": true,
+      "latency_ms": 257.56,
+      "explanation": "Divergent findings on 'Dense Passage Retrieval / Exact Match (EM)' occur alongside differing evaluation datasets or domains (Natural Questions vs SQuAD v1.1, SQuAD 2.0). Result differences are plausibly explained by benchmark/corpus differences rather than a direct contradiction."
+    },
+    {
+      "id": "c4c-03",
+      "scenario": "methodological_disagreement",
+      "expected_classification": "methodological_disagreement",
+      "predicted_classification": "methodological_disagreement",
+      "correct": true,
+      "confidence": 0.81,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "candidate_count": 1,
+      "citations_valid": true,
+      "paper_attribution_valid": true,
+      "latency_ms": 203.08,
+      "explanation": "Papers report differing outcomes on 'Natural Questions / Exact Match (EM)' while evaluating distinct methods or architectures (Fusion-in-Decoder, T5-base vs In-Context RALM). This reflects a methodological trade-off rather than incompatible claims on an identical setup."
+    },
+    {
+      "id": "c4c-04",
+      "scenario": "non_comparable_similar_metrics",
+      "expected_classification": "apparent_contradiction",
+      "predicted_classification": "apparent_contradiction",
+      "correct": true,
+      "confidence": 0.78,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "candidate_count": 1,
+      "citations_valid": true,
+      "paper_attribution_valid": true,
+      "latency_ms": 287.12,
+      "explanation": "Discrepancy on 'WikiText-103 / Perplexity' involves non-comparable evaluation metrics (Perplexity vs Faithfulness, Perplexity). Different numerical scores or conclusions across distinct metrics do not establish a direct contradiction."
+    },
+    {
+      "id": "c4c-05",
+      "scenario": "apparent_contradiction_resolved_by_context",
+      "expected_classification": "apparent_contradiction",
+      "predicted_classification": "apparent_contradiction",
+      "correct": true,
+      "confidence": 0.8,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "candidate_count": 1,
+      "citations_valid": true,
+      "paper_attribution_valid": true,
+      "latency_ms": 207.59,
+      "explanation": "Superficially opposing statements regarding 'Natural Questions / Dense Passage Retrieval / In Batch Negatives' become compatible after reading surrounding experimental assumptions (batch:128 vs bm25_negatives). Both findings can hold under their respective settings."
+    },
+    {
+      "id": "c4c-06",
+      "scenario": "insufficient_evidence",
+      "expected_classification": "insufficient_evidence",
+      "predicted_classification": "insufficient_evidence",
+      "correct": true,
+      "confidence": 0.44,
+      "confidence_level": "low",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "candidate_count": 1,
+      "citations_valid": true,
+      "paper_attribution_valid": true,
+      "latency_ms": 1931.65,
+      "explanation": "Insufficient evidence to confirm a genuine contradiction on 'Empirical Findings'. Reported passages cannot be safely compared without assuming missing experimental context or conflicting outcomes. Shared evaluation dataset or benchmark is not reported in either passage. Comparable evaluation metric definition is missing. Complete method/model configuration for at least one paper is missing."
+    },
+    {
+      "id": "c4c-07",
+      "scenario": "historical_background_negative_control",
+      "expected_classification": "insufficient_evidence",
+      "predicted_classification": "insufficient_evidence",
+      "correct": true,
+      "confidence": 0.45,
+      "confidence_level": "low",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "candidate_count": 1,
+      "citations_valid": true,
+      "paper_attribution_valid": true,
+      "latency_ms": 1507.35,
+      "explanation": "Insufficient evidence to confirm a contradiction on 'Natural Questions'. At least one cited excerpt summarizes historical/background prior literature rather than reporting a comparable current-study experimental result."
+    },
+    {
+      "id": "c4c-08",
+      "scenario": "compatible_neutral_overlap_negative_control",
+      "expected_classification": "insufficient_evidence",
+      "predicted_classification": "insufficient_evidence",
+      "correct": true,
+      "confidence": null,
+      "confidence_level": null,
+      "confidence_methodology": null,
+      "candidate_count": 0,
+      "citations_valid": true,
+      "paper_attribution_valid": true,
+      "latency_ms": 1756.12,
+      "explanation": ""
+    }
+  ],
+  "real_corpus_sample_candidates": [
+    {
+      "candidate_id": "11cbb6e0-342a-434f-a4ce-3e3cc0bff0be",
+      "topic": "Natural Questions / SQuAD v1.1 / TriviaQA",
+      "classification": "contextual_disagreement",
+      "confidence": 0.78,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "explanation": "Discrepancy on 'Natural Questions / SQuAD v1.1 / TriviaQA' involves non-comparable evaluation metrics (Exact Match (EM) vs Top-k Retrieval Accuracy). Different numerical scores or conclusions across distinct metrics do not establish a direct contradiction.",
+      "missing_information": [],
+      "differences": {
+        "datasets": [
+          "Paper A evaluates on Natural Questions, SQuAD v1.1, TriviaQA; Paper B evaluates on CuratedTREC, Natural Questions, SQuAD v1.1, TriviaQA, WebQuestions."
+        ],
+        "methodologies": [
+          "Paper A uses BM25, Dense Passage Retrieval, Fusion-in-Decoder; Paper B uses BM25, Dense Passage Retrieval."
+        ],
+        "metrics": [
+          "Paper A reports Exact Match (EM); Paper B reports Top-k Retrieval Accuracy."
+        ],
+        "assumptions": [
+          "Experimental conditions differ: Paper A=['batch:64', 'passages:100']; Paper B=['finetuned_lm', 'open_domain', 'passages:20']."
+        ]
+      },
+      "shared_anchors": {
+        "datasets": [
+          "Natural Questions",
+          "SQuAD v1.1",
+          "TriviaQA"
+        ],
+        "methods": [
+          "BM25",
+          "Dense Passage Retrieval"
+        ],
+        "metrics": [],
+        "concepts": []
+      },
+      "guardrail_notes": [],
+      "paper_attribution_valid": true,
+      "paper_a": {
+        "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+        "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+        "paper_filename": "fid_2021.pdf",
+        "claim": "leading to passages of 100 words, which do not overlap [Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, p. 4].",
+        "polarity": "neutral",
+        "datasets": [
+          "Natural Questions",
+          "SQuAD v1.1",
+          "TriviaQA"
+        ],
+        "methods": [
+          "BM25",
+          "Dense Passage Retrieval",
+          "Fusion-in-Decoder"
+        ],
+        "metrics": [
+          "Exact Match (EM)"
+        ],
+        "assumptions": [
+          "batch:64",
+          "passages:100"
+        ],
+        "citations_valid": true,
+        "claims_supported": true,
+        "verified_citations": [
+          {
+            "raw_citation": "[Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, p. 4]",
+            "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+            "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+            "page_start": 4,
+            "page_end": 4,
+            "chunk_id": "85d71fc7-969b-4ecb-ba5f-f71a7c153035",
+            "section": "4 Experiments"
+          }
+        ],
+        "invalid_citations": [],
+        "evidence": [
+          {
+            "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+            "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+            "paper_filename": "fid_2021.pdf",
+            "page_start": 4,
+            "page_end": 4,
+            "section": "4 Experiments",
+            "chunk_id": "85d71fc7-969b-4ecb-ba5f-f71a7c153035",
+            "excerpt": "leading to passages of 100 words, which do not overlap. Evaluation. Predicted answers are evaluated with the standard exact match metric (EM), as introduced by Rajpurkar et al. (2016). A generated answer is considered correct if it matches any answer of the list of acceptable answers after normalization. This normalization step consists in lowercasing and removing articles, punctuation and duplicated whitespace. Tech",
+            "citation": "[Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, p. 4]"
+          }
+        ]
+      },
+      "paper_b": {
+        "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_filename": "dpr_2020.pdf",
+        "claim": "5.1 Main Results Table 2 compares different passage retrieval sys\u0002tems on five QA datasets, using the top-k accuracy (k \u2208 {20, 100}) [Dense Passage Retrieval for Open-Domain Question Answering, p. 5].",
+        "polarity": "neutral",
+        "datasets": [
+          "CuratedTREC",
+          "Natural Questions",
+          "SQuAD v1.1",
+          "TriviaQA",
+          "WebQuestions"
+        ],
+        "methods": [
+          "BM25",
+          "Dense Passage Retrieval"
+        ],
+        "metrics": [
+          "Top-k Retrieval Accuracy"
+        ],
+        "assumptions": [
+          "finetuned_lm",
+          "open_domain",
+          "passages:20"
+        ],
+        "citations_valid": true,
+        "claims_supported": true,
+        "verified_citations": [
+          {
+            "raw_citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 5]",
+            "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+            "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "page_start": 5,
+            "page_end": 5,
+            "chunk_id": "a0a40989-8c67-4eee-be75-e07cae51fa82",
+            "section": "5.1 Main Results"
+          }
+        ],
+        "invalid_citations": [],
+        "evidence": [
+          {
+            "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+            "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "paper_filename": "dpr_2020.pdf",
+            "page_start": 5,
+            "page_end": 5,
+            "section": "5.1 Main Results",
+            "chunk_id": "a0a40989-8c67-4eee-be75-e07cae51fa82",
+            "excerpt": "5.1 Main Results Table 2 compares different passage retrieval systems on five QA datasets, using the top-k accuracy (k \u2208 {20, 100}). With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when k is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions). When training with mul8 SQuAD is limited to a small set of Wikipedia documents and thus",
+            "citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 5]"
+          }
+        ]
+      },
+      "report_id": "d8e4ee8a-6b4d-411a-b6aa-3b0932aded75",
+      "created_at": "2026-12-17T20:10:30.498782+00:00"
+    },
+    {
+      "candidate_id": "1893efdd-a50a-41bc-80d2-7cd3dce953ed",
+      "topic": "Natural Questions / TriviaQA / BM25",
+      "classification": "apparent_contradiction",
+      "confidence": 0.78,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "explanation": "Discrepancy on 'Natural Questions / TriviaQA / BM25' involves non-comparable evaluation metrics (Exact Match (EM) vs Top-k Retrieval Accuracy). Different numerical scores or conclusions across distinct metrics do not establish a direct contradiction.",
+      "missing_information": [],
+      "differences": {
+        "datasets": [
+          "Paper A evaluates on Natural Questions, SQuAD v1.1, TriviaQA; Paper B evaluates on Natural Questions, TriviaQA, WebQuestions."
+        ],
+        "methodologies": [
+          "Paper A uses BM25, Fusion-in-Decoder; Paper B uses BM25, Dense Passage Retrieval."
+        ],
+        "metrics": [
+          "Paper A reports Exact Match (EM); Paper B reports Top-k Retrieval Accuracy."
+        ],
+        "assumptions": [
+          "Experimental conditions differ: Paper A=['finetuned_lm']; Paper B=['finetuned_lm', 'open_domain', 'passages:20']."
+        ]
+      },
+      "shared_anchors": {
+        "datasets": [
+          "Natural Questions",
+          "TriviaQA"
+        ],
+        "methods": [
+          "BM25"
+        ],
+        "metrics": [],
+        "concepts": []
+      },
+      "guardrail_notes": [],
+      "paper_attribution_valid": true,
+      "paper_a": {
+        "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+        "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+        "paper_filename": "fid_2021.pdf",
+        "claim": "Our method also performs better than other genera\u0002tive models, showing that scaling to large number of passages and processing them jointly leads to improvement in accuracy [Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, pp. 4-5].",
+        "polarity": "positive",
+        "datasets": [
+          "Natural Questions",
+          "SQuAD v1.1",
+          "TriviaQA"
+        ],
+        "methods": [
+          "BM25",
+          "Fusion-in-Decoder"
+        ],
+        "metrics": [
+          "Exact Match (EM)"
+        ],
+        "assumptions": [
+          "finetuned_lm"
+        ],
+        "citations_valid": true,
+        "claims_supported": true,
+        "verified_citations": [
+          {
+            "raw_citation": "[Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, pp. 4-5]",
+            "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+            "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+            "page_start": 4,
+            "page_end": 5,
+            "chunk_id": "04ea0a45-61b9-4042-a076-8257c890d250",
+            "section": "4 Experiments"
+          }
+        ],
+        "invalid_citations": [],
+        "evidence": [
+          {
+            "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+            "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+            "paper_filename": "fid_2021.pdf",
+            "page_start": 4,
+            "page_end": 5,
+            "section": "4 Experiments",
+            "chunk_id": "04ea0a45-61b9-4042-a076-8257c890d250",
+            "excerpt": "for NQ and TriviaQA, and with BM25 for SQuAD. We generate answers by using greedy decoding. Comparison to state-of-the-art. In table 1, we compare the results obtained by Fusion-in-Decoder with existing approaches for open domain question answering. We observe that while conceptually simple, this method outperforms existing work on the NaturalQuestion and TriviaQA benchmarks. In particular, generative models seem to",
+            "citation": "[Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, pp. 4-5]"
+          }
+        ]
+      },
+      "paper_b": {
+        "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_filename": "dpr_2020.pdf",
+        "claim": "In contrast, Natural Questions and WebQuestions improve modestly and TriviaQA degrades slightly [Dense Passage Retrieval for Open-Domain Question Answering, p. 5].",
+        "polarity": "negative",
+        "datasets": [
+          "Natural Questions",
+          "TriviaQA",
+          "WebQuestions"
+        ],
+        "methods": [
+          "BM25",
+          "Dense Passage Retrieval"
+        ],
+        "metrics": [
+          "Top-k Retrieval Accuracy"
+        ],
+        "assumptions": [
+          "finetuned_lm",
+          "open_domain",
+          "passages:20"
+        ],
+        "citations_valid": true,
+        "claims_supported": true,
+        "verified_citations": [
+          {
+            "raw_citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 5]",
+            "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+            "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "page_start": 5,
+            "page_end": 5,
+            "chunk_id": "a0a40989-8c67-4eee-be75-e07cae51fa82",
+            "section": "5.1 Main Results"
+          }
+        ],
+        "invalid_citations": [],
+        "evidence": [
+          {
+            "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+            "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "paper_filename": "dpr_2020.pdf",
+            "page_start": 5,
+            "page_end": 5,
+            "section": "5.1 Main Results",
+            "chunk_id": "a0a40989-8c67-4eee-be75-e07cae51fa82",
+            "excerpt": "5.1 Main Results Table 2 compares different passage retrieval systems on five QA datasets, using the top-k accuracy (k \u2208 {20, 100}). With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when k is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions). When training with mul8 SQuAD is limited to a small set of Wikipedia documents and thus",
+            "citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 5]"
+          }
+        ]
+      },
+      "report_id": "d8e4ee8a-6b4d-411a-b6aa-3b0932aded75",
+      "created_at": "2026-12-17T20:10:30.498782+00:00"
+    },
+    {
+      "candidate_id": "5882f183-277d-4c85-a058-dc1284c59858",
+      "topic": "Natural Questions / TriviaQA / Open Domain Qa",
+      "classification": "apparent_contradiction",
+      "confidence": 0.78,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "explanation": "Discrepancy on 'Natural Questions / TriviaQA / Open Domain Qa' involves non-comparable evaluation metrics (Exact Match (EM) vs Top-k Retrieval Accuracy). Different numerical scores or conclusions across distinct metrics do not establish a direct contradiction.",
+      "missing_information": [],
+      "differences": {
+        "datasets": [
+          "Paper A evaluates on Natural Questions, SQuAD v1.1, TriviaQA; Paper B evaluates on Natural Questions, TriviaQA, WebQuestions."
+        ],
+        "methodologies": [
+          "Paper A uses Fusion-in-Decoder; Paper B uses BM25, Dense Passage Retrieval."
+        ],
+        "metrics": [
+          "Paper A reports Exact Match (EM); Paper B reports Top-k Retrieval Accuracy."
+        ],
+        "assumptions": [
+          "Experimental conditions differ: Paper A=['open_domain']; Paper B=['finetuned_lm', 'open_domain', 'passages:20']."
+        ]
+      },
+      "shared_anchors": {
+        "datasets": [
+          "Natural Questions",
+          "TriviaQA"
+        ],
+        "methods": [],
+        "metrics": [],
+        "concepts": [
+          "Open Domain Qa"
+        ]
+      },
+      "guardrail_notes": [],
+      "paper_attribution_valid": true,
+      "paper_a": {
+        "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+        "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+        "paper_filename": "fid_2021.pdf",
+        "claim": "(2019) we use the validation as test, and keep 10% of the training set for validation [Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, pp. 3-4].",
+        "polarity": "positive",
+        "datasets": [
+          "Natural Questions",
+          "SQuAD v1.1",
+          "TriviaQA"
+        ],
+        "methods": [
+          "Fusion-in-Decoder"
+        ],
+        "metrics": [
+          "Exact Match (EM)"
+        ],
+        "assumptions": [
+          "open_domain"
+        ],
+        "citations_valid": true,
+        "claims_supported": true,
+        "verified_citations": [
+          {
+            "raw_citation": "[Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, pp. 3-4]",
+            "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+            "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+            "page_start": 3,
+            "page_end": 4,
+            "chunk_id": "47c49be8-b117-4a81-8e64-dae21b2867ca",
+            "section": "4 Experiments"
+          }
+        ],
+        "invalid_citations": [],
+        "evidence": [
+          {
+            "paper_id": "70f5d3ef-0e2d-4f2b-81c8-2a7a57ae83c5",
+            "paper_title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+            "paper_filename": "fid_2021.pdf",
+            "page_start": 3,
+            "page_end": 4,
+            "section": "4 Experiments",
+            "chunk_id": "47c49be8-b117-4a81-8e64-dae21b2867ca",
+            "excerpt": "4 Experiments In this section, we report empirical evaluations of Fusion-in-Decoder for open domain QA. Datasets. We consider the following datasets, and use the same setting as Lee et al. (2019): \u2022 NaturalQuestions (Kwiatkowski et al., 2019) contains questions corresponding to Google search queries. The open-domain version of this dataset is obtained by discarding answers with more than 5 tokens. \u2022 TriviaQA (Joshi e",
+            "citation": "[Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, pp. 3-4]"
+          }
+        ]
+      },
+      "paper_b": {
+        "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_filename": "dpr_2020.pdf",
+        "claim": "In contrast, Natural Questions and WebQuestions improve modestly and TriviaQA degrades slightly [Dense Passage Retrieval for Open-Domain Question Answering, p. 5].",
+        "polarity": "negative",
+        "datasets": [
+          "Natural Questions",
+          "TriviaQA",
+          "WebQuestions"
+        ],
+        "methods": [
+          "BM25",
+          "Dense Passage Retrieval"
+        ],
+        "metrics": [
+          "Top-k Retrieval Accuracy"
+        ],
+        "assumptions": [
+          "finetuned_lm",
+          "open_domain",
+          "passages:20"
+        ],
+        "citations_valid": true,
+        "claims_supported": true,
+        "verified_citations": [
+          {
+            "raw_citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 5]",
+            "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+            "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "page_start": 5,
+            "page_end": 5,
+            "chunk_id": "a0a40989-8c67-4eee-be75-e07cae51fa82",
+            "section": "5.1 Main Results"
+          }
+        ],
+        "invalid_citations": [],
+        "evidence": [
+          {
+            "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+            "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "paper_filename": "dpr_2020.pdf",
+            "page_start": 5,
+            "page_end": 5,
+            "section": "5.1 Main Results",
+            "chunk_id": "a0a40989-8c67-4eee-be75-e07cae51fa82",
+            "excerpt": "5.1 Main Results Table 2 compares different passage retrieval systems on five QA datasets, using the top-k accuracy (k \u2208 {20, 100}). With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when k is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions). When training with mul8 SQuAD is limited to a small set of Wikipedia documents and thus",
+            "citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 5]"
+          }
+        ]
+      },
+      "report_id": "d8e4ee8a-6b4d-411a-b6aa-3b0932aded75",
+      "created_at": "2026-12-17T20:10:30.498782+00:00"
+    },
+    {
+      "candidate_id": "aad14d07-40f2-4cf6-bc7f-f2972ca63564",
+      "topic": "BM25 / Open Domain Qa",
+      "classification": "contextual_disagreement",
+      "confidence": 0.82,
+      "confidence_level": "high",
+      "confidence_methodology": "deterministic_heuristic_uncalibrated",
+      "explanation": "Divergent findings on 'BM25 / Open Domain Qa' occur alongside differing evaluation datasets or domains (WikiText-103 vs Natural Questions, TriviaQA, WebQuestions). Result differences are plausibly explained by benchmark/corpus differences rather than a direct contradiction.",
+      "missing_information": [],
+      "differences": {
+        "datasets": [
+          "Paper A evaluates on WikiText-103; Paper B evaluates on Natural Questions, TriviaQA, WebQuestions."
+        ],
+        "methodologies": [
+          "Paper A uses BM25; Paper B uses BM25, Dense Passage Retrieval."
+        ],
+        "metrics": [
+          "Paper A reports Perplexity; Paper B reports Top-k Retrieval Accuracy."
+        ],
+        "assumptions": [
+          "Experimental conditions differ: Paper A=['finetuned_lm', 'frozen_lm', 'open_domain', 'zero_shot']; Paper B=['finetuned_lm', 'open_domain', 'passages:20']."
+        ]
+      },
+      "shared_anchors": {
+        "datasets": [],
+        "methods": [
+          "BM25"
+        ],
+        "metrics": [],
+        "concepts": [
+          "Open Domain Qa"
+        ]
+      },
+      "guardrail_notes": [],
+      "paper_attribution_valid": true,
+      "paper_a": {
+        "paper_id": "860b45b3-4c55-4c10-8aab-bf52f78b8ce5",
+        "paper_title": "incontext_ralm_2023",
+        "paper_filename": "incontext_ralm_2023.pdf",
+        "claim": "5.2 Frequent Retrieval Improves Language Modeling We investigated the effect of varying the retrieval stride s (i.e., the number of tokens between con\u0002secutive retrieval operations) [incontext_ralm_2023, pp. 7-8].",
+        "polarity": "positive",
+        "datasets": [
+          "WikiText-103"
+        ],
+        "methods": [
+          "BM25"
+        ],
+        "metrics": [
+          "Perplexity"
+        ],
+        "assumptions": [
+          "finetuned_lm",
+          "frozen_lm",
+          "open_domain",
+          "zero_shot"
+        ],
+        "citations_valid": true,
+        "claims_supported": true,
+        "verified_citations": [
+          {
+            "raw_citation": "[incontext_ralm_2023, pp. 7-8]",
+            "paper_id": "860b45b3-4c55-4c10-8aab-bf52f78b8ce5",
+            "paper_title": "incontext_ralm_2023",
+            "page_start": 7,
+            "page_end": 8,
+            "chunk_id": "60fcfd35-8693-4a87-88d8-b32cd7337ac5",
+            "section": "5.2 Frequent Retrieval Improves"
+          }
+        ],
+        "invalid_citations": [],
+        "evidence": [
+          {
+            "paper_id": "860b45b3-4c55-4c10-8aab-bf52f78b8ce5",
+            "paper_title": "incontext_ralm_2023",
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "page_start": 7,
+            "page_end": 8,
+            "section": "5.2 Frequent Retrieval Improves",
+            "chunk_id": "60fcfd35-8693-4a87-88d8-b32cd7337ac5",
+            "excerpt": "5.2 Frequent Retrieval Improves Language Modeling We investigated the effect of varying the retrieval stride s (i.e., the number of tokens between consecutive retrieval operations). Figure 5 shows that LM performance improved as the retrieval operation became more frequent. This supports the intuition that retrieved documents become more relevant the closer the retrieval query becomes to the generated tokens. Of cour",
+            "citation": "[incontext_ralm_2023, pp. 7-8]"
+          }
+        ]
+      },
+      "paper_b": {
+        "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+        "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "paper_filename": "dpr_2020.pdf",
+        "claim": "In contrast, Natural Questions and WebQuestions improve modestly and TriviaQA degrades slightly [Dense Passage Retrieval for Open-Domain Question Answering, p. 5].",
+        "polarity": "negative",
+        "datasets": [
+          "Natural Questions",
+          "TriviaQA",
+          "WebQuestions"
+        ],
+        "methods": [
+          "BM25",
+          "Dense Passage Retrieval"
+        ],
+        "metrics": [
+          "Top-k Retrieval Accuracy"
+        ],
+        "assumptions": [
+          "finetuned_lm",
+          "open_domain",
+          "passages:20"
+        ],
+        "citations_valid": true,
+        "claims_supported": true,
+        "verified_citations": [
+          {
+            "raw_citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 5]",
+            "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+            "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "page_start": 5,
+            "page_end": 5,
+            "chunk_id": "a0a40989-8c67-4eee-be75-e07cae51fa82",
+            "section": "5.1 Main Results"
+          }
+        ],
+        "invalid_citations": [],
+        "evidence": [
+          {
+            "paper_id": "60b938ad-642f-426c-9ac3-0fd6cbca19ee",
+            "paper_title": "Dense Passage Retrieval for Open-Domain Question Answering",
+            "paper_filename": "dpr_2020.pdf",
+            "page_start": 5,
+            "page_end": 5,
+            "section": "5.1 Main Results",
+            "chunk_id": "a0a40989-8c67-4eee-be75-e07cae51fa82",
+            "excerpt": "5.1 Main Results Table 2 compares different passage retrieval systems on five QA datasets, using the top-k accuracy (k \u2208 {20, 100}). With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when k is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions). When training with mul8 SQuAD is limited to a small set of Wikipedia documents and thus",
+            "citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 5]"
+          }
+        ]
+      },
+      "report_id": "d8e4ee8a-6b4d-411a-b6aa-3b0932aded75",
+      "created_at": "2026-12-17T20:10:30.498782+00:00"
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "run_id": "cb327cb9-d163-402f-8ef3-b95eb61332aa",
+  "timestamp_utc": "2026-12-17T19:03:08.379513+00:00",
+  "phase": "4B_paper_comparison",
+  "dataset": {
+    "name": "scholargpt_phase4b_comparison_eval",
+    "version": "1.0.0",
+    "total_cases": 6
+  },
+  "summary_metrics": {
+    "dimension_evidence_coverage": 1.0,
+    "dimension_checks_passed": "18/18",
+    "citation_validity_rate": 1.0,
+    "total_verified_citations": 177,
+    "total_invalid_citations": 0,
+    "uncited_claim_count": 0,
+    "cited_sentence_count": 195,
+    "cited_but_unsupported_count": 5,
+    "cited_lexical_support_rate": 0.9744,
+    "not_reported_accuracy": 1.0,
+    "not_reported_checks_passed": "2/2",
+    "paper_attribution_accuracy": 1.0,
+    "attribution_slots_passed": "55/55",
+    "three_paper_attribution_slots": "9/9",
+    "end_to_end_latency_ms": {
+      "mean_ms": 14511.44,
+      "median_ms": 11891.88,
+      "p95_ms": 16826.37
+    },
+    "metric_definitions": {
+      "dimension_evidence_coverage": "Fraction of 18 manually labeled supported (case, dimension, paper) slots matched.",
+      "citation_validity_rate": "Format + paper + page-span attribution check only; does NOT imply semantic entailment.",
+      "uncited_claim_count": "Declarative factual sentences lacking a verified inline citation.",
+      "cited_lexical_support_rate": "Deterministic lexical token overlap between each cited sentence and its exact cited chunk_id; NOT semantic entailment.",
+      "not_reported_accuracy": "Fraction of 2 independent expected Not-Reported slots returning not_reported.",
+      "paper_attribution_accuracy": "Fraction of 55 total paper slots (across 2- and 3-paper cases) with zero cross-paper leaks."
+    }
+  },
+  "claim_support_audit": {
+    "positive_samples": [
+      {
+        "case_id": "cmp-01",
+        "dimension": "research_problem",
+        "paper_file": "dpr_2020.pdf",
+        "claim_excerpt": "Dense retrieval methods have thus never be shown to outperform TF-IDF/BM25 for opendomain QA before ORQA (Lee et al., 2019), which proposes a sophisticated inverse cloze task (ICT) objective, predicting the blocks that c",
+        "verified_citation": "[Dense Passage Retrieval for Open-Domain Question Answering, pp. 1-2]",
+        "source_chunk_id": "876014d5-5ab7-439f-8c14-7e94d76c7536",
+        "source_section": "1 Introduction",
+        "source_excerpt": "from the context \u201cSala Baker is best known for portraying the villain Sauron in the Lord of the Rings trilogy.\u201d A term-based system would have difficulty retrieving such a context,",
+        "lexical_supported": true
+      },
+      {
+        "case_id": "cmp-01",
+        "dimension": "research_problem",
+        "paper_file": "fid_2021.pdf",
+        "claim_excerpt": "While being a longstanding problem in natural language processing (Voorhees, 1999), this task has recently regained interest following the work by Chen et al [Leveraging Passage Retrieval with Generative Models for Open ",
+        "verified_citation": "[Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, p. 2]",
+        "source_chunk_id": "6659b8eb-3f8a-41b9-b1ae-3d841cb4de6f",
+        "source_section": "2 Related work",
+        "source_excerpt": "2 Related work Open domain question answering is the task of answering general domain questions, in which the evidence is not given as input to the system. While being a longstandi",
+        "lexical_supported": true
+      },
+      {
+        "case_id": "cmp-01",
+        "dimension": "methodology",
+        "paper_file": "dpr_2020.pdf",
+        "claim_excerpt": "To compare our pipeline training approach with joint learning, we run an ablation on Natural Questions where the retriever and reader are jointly trained, following Lee et al [Dense Passage Retrieval for Open-Domain Ques",
+        "verified_citation": "[Dense Passage Retrieval for Open-Domain Question Answering, p. 8]",
+        "source_chunk_id": "bc548e03-af62-4c4a-bc26-5f9c56fe2726",
+        "source_section": "6.2 Results",
+        "source_excerpt": "are more likely to be correct, compared to those from BM25. For large datasets like NQ and TriviaQA, models trained using multiple datasets (Multi) perform comparably to those trai",
+        "lexical_supported": true
+      },
+      {
+        "case_id": "cmp-01",
+        "dimension": "methodology",
+        "paper_file": "fid_2021.pdf",
+        "claim_excerpt": "We show that while conceptually simple, this approach is competitive with existing methods, and that it scales well with the number of retrieved passages [Leveraging Passage Retrieval with Generative Models for Open Doma",
+        "verified_citation": "[Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering, p. 5]",
+        "source_chunk_id": "c6a3c1e2-e9e6-434c-b2a9-22bf63a37192",
+        "source_section": "4 Experiments",
+        "source_excerpt": "for NQ and TriviaQA, and with BM25 for SQuAD. We generate answers by using greedy decoding. Comparison to state-of-the-art. In table 1, we compare the results obtained by Fusion-in",
+        "lexical_supported": true
+      }
+    ],
+    "negative_cited_but_unsupported_probe": {
+      "description": "Format-valid and page-valid citation paired with fabricated claim.",
+      "citation_validity_all_valid": true,
+      "uncited_claim_count": 0,
+      "cited_but_unsupported_count": 1,
+      "cited_lexical_support_rate": 0.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "cmp-01",
+      "scenario": "similar_methodologies",
+      "papers": [
+        "dpr_2020.pdf",
+        "fid_2021.pdf"
+      ],
+      "mode": "evidence_only",
+      "cross_paper_attribution_valid": true,
+      "citations_valid": true,
+      "coverage_summary": {
+        "total_dimensions": 8,
+        "supported_dimensions": 5,
+        "partial_dimensions": 2,
+        "not_reported_dimensions": 1,
+        "total_verified_citations": 47,
+        "total_invalid_citations": 0
+      },
+      "uncited_claim_count": 0,
+      "cited_sentence_count": 54,
+      "cited_but_unsupported_count": 1,
+      "cited_lexical_support_rate": 0.9815,
+      "verified_citation_count": 47,
+      "invalid_citation_count": 0,
+      "latency_ms": 28164.58,
+      "expected_slot_outcomes": [
+        {
+          "dimension": "methodology",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "methodology",
+          "paper_file": "fid_2021.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "fid_2021.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "cmp-02",
+      "scenario": "different_methodologies_and_superficial_terminology",
+      "papers": [
+        "prefix_tuning_2021.pdf",
+        "incontext_ralm_2023.pdf"
+      ],
+      "mode": "evidence_only",
+      "cross_paper_attribution_valid": true,
+      "citations_valid": true,
+      "coverage_summary": {
+        "total_dimensions": 5,
+        "supported_dimensions": 5,
+        "partial_dimensions": 0,
+        "not_reported_dimensions": 0,
+        "total_verified_citations": 40,
+        "total_invalid_citations": 0
+      },
+      "uncited_claim_count": 0,
+      "cited_sentence_count": 42,
+      "cited_but_unsupported_count": 2,
+      "cited_lexical_support_rate": 0.9524,
+      "verified_citation_count": 40,
+      "invalid_citation_count": 0,
+      "latency_ms": 16826.37,
+      "expected_slot_outcomes": [
+        {
+          "dimension": "methodology",
+          "paper_file": "prefix_tuning_2021.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "methodology",
+          "paper_file": "incontext_ralm_2023.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "prefix_tuning_2021.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "incontext_ralm_2023.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "cmp-03",
+      "scenario": "different_experimental_datasets",
+      "papers": [
+        "prefix_tuning_2021.pdf",
+        "ragas_2024.pdf"
+      ],
+      "mode": "evidence_only",
+      "cross_paper_attribution_valid": true,
+      "citations_valid": true,
+      "coverage_summary": {
+        "total_dimensions": 3,
+        "supported_dimensions": 3,
+        "partial_dimensions": 0,
+        "not_reported_dimensions": 0,
+        "total_verified_citations": 24,
+        "total_invalid_citations": 0
+      },
+      "uncited_claim_count": 0,
+      "cited_sentence_count": 24,
+      "cited_but_unsupported_count": 0,
+      "cited_lexical_support_rate": 1.0,
+      "verified_citation_count": 24,
+      "invalid_citation_count": 0,
+      "latency_ms": 11458.16,
+      "expected_slot_outcomes": [
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "prefix_tuning_2021.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "ragas_2024.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "metrics_results",
+          "paper_file": "ragas_2024.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "cmp-04",
+      "scenario": "reported_vs_unreported_metrics",
+      "papers": [
+        "dpr_2020.pdf",
+        "incontext_ralm_2023.pdf"
+      ],
+      "mode": "evidence_only",
+      "cross_paper_attribution_valid": true,
+      "citations_valid": true,
+      "coverage_summary": {
+        "total_dimensions": 3,
+        "supported_dimensions": 2,
+        "partial_dimensions": 1,
+        "not_reported_dimensions": 0,
+        "total_verified_citations": 16,
+        "total_invalid_citations": 0
+      },
+      "uncited_claim_count": 0,
+      "cited_sentence_count": 20,
+      "cited_but_unsupported_count": 0,
+      "cited_lexical_support_rate": 1.0,
+      "verified_citation_count": 16,
+      "invalid_citation_count": 0,
+      "latency_ms": 12325.6,
+      "expected_slot_outcomes": [
+        {
+          "dimension": "metrics_results",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "metrics_results",
+          "paper_file": "incontext_ralm_2023.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "cmp-05",
+      "scenario": "missing_dimension_not_reported",
+      "papers": [
+        "dpr_2020.pdf",
+        "minimal_note.pdf"
+      ],
+      "mode": "evidence_only",
+      "cross_paper_attribution_valid": true,
+      "citations_valid": true,
+      "coverage_summary": {
+        "total_dimensions": 4,
+        "supported_dimensions": 1,
+        "partial_dimensions": 3,
+        "not_reported_dimensions": 0,
+        "total_verified_citations": 17,
+        "total_invalid_citations": 0
+      },
+      "uncited_claim_count": 0,
+      "cited_sentence_count": 19,
+      "cited_but_unsupported_count": 0,
+      "cited_lexical_support_rate": 1.0,
+      "verified_citation_count": 17,
+      "invalid_citation_count": 0,
+      "latency_ms": 7608.19,
+      "expected_slot_outcomes": [
+        {
+          "dimension": "research_problem",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "research_problem",
+          "paper_file": "minimal_note.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "minimal_note.pdf",
+          "expected_status": "not_reported",
+          "actual_status": "not_reported",
+          "passed": true
+        },
+        {
+          "dimension": "metrics_results",
+          "paper_file": "minimal_note.pdf",
+          "expected_status": "not_reported",
+          "actual_status": "not_reported",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case_id": "cmp-06",
+      "scenario": "three_paper_comparison",
+      "papers": [
+        "dpr_2020.pdf",
+        "fid_2021.pdf",
+        "ragas_2024.pdf"
+      ],
+      "mode": "evidence_only",
+      "cross_paper_attribution_valid": true,
+      "citations_valid": true,
+      "coverage_summary": {
+        "total_dimensions": 3,
+        "supported_dimensions": 3,
+        "partial_dimensions": 0,
+        "not_reported_dimensions": 0,
+        "total_verified_citations": 33,
+        "total_invalid_citations": 0
+      },
+      "uncited_claim_count": 0,
+      "cited_sentence_count": 36,
+      "cited_but_unsupported_count": 2,
+      "cited_lexical_support_rate": 0.9444,
+      "verified_citation_count": 33,
+      "invalid_citation_count": 0,
+      "latency_ms": 10685.74,
+      "expected_slot_outcomes": [
+        {
+          "dimension": "research_problem",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "research_problem",
+          "paper_file": "fid_2021.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        },
+        {
+          "dimension": "research_problem",
+          "paper_file": "ragas_2024.pdf",
+          "expected_status": "supported",
+          "actual_status": "supported",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

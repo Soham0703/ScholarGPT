@@ -1,0 +1,386 @@
+{
+  "dataset_name": "scholargpt_acl_ccby_eval",
+  "version": "1.0.0",
+  "license": "CC BY 4.0 (questions & ground-truth annotations derived from CC BY 4.0 ACL Anthology papers)",
+  "labeling_methodology": "Every question, target paper, target page span, and required evidence phrase was verified directly against pypdfium2/pdfplumber extracted pages of the 5 CC BY 4.0 corpus PDFs. Relevant chunks must overlap target_pages and match at least one evidence_phrase. Multi-hop and comparison questions require distinct targets across multiple sections/papers.",
+  "corpus_files": [
+    "dpr_2020.pdf",
+    "fid_2021.pdf",
+    "incontext_ralm_2023.pdf",
+    "prefix_tuning_2021.pdf",
+    "ragas_2024.pdf"
+  ],
+  "questions": [
+    {
+      "id": "dev-01",
+      "split": "dev",
+      "category": "single_hop",
+      "query": "How does DPR use in-batch negatives during dual-encoder training?",
+      "expected_evidence": [
+        {
+          "target_id": "dpr-inbatch",
+          "paper_filename": "dpr_2020.pdf",
+          "target_pages": [3, 4],
+          "section_hint": "3.2 Training",
+          "evidence_phrases": ["in-batch negatives", "S = QPT", "B − 1", "B2"]
+        }
+      ]
+    },
+    {
+      "id": "dev-02",
+      "split": "dev",
+      "category": "single_hop",
+      "query": "How does Fusion-in-Decoder process retrieved passages in its encoder and decoder?",
+      "expected_evidence": [
+        {
+          "target_id": "fid-method",
+          "paper_filename": "fid_2021.pdf",
+          "target_pages": [3],
+          "section_hint": "3 Method",
+          "evidence_phrases": ["processed independently", "evidence fusion in the decoder", "grows linearly"]
+        }
+      ]
+    },
+    {
+      "id": "dev-03",
+      "split": "dev",
+      "category": "single_hop",
+      "query": "What are retrieval stride s and retrieval query length l in In-Context RALM?",
+      "expected_evidence": [
+        {
+          "target_id": "ralm-design",
+          "paper_filename": "incontext_ralm_2023.pdf",
+          "target_pages": [4],
+          "section_hint": "3.2 RALM Design Choices",
+          "evidence_phrases": ["retrieval stride", "retrieval query length"]
+        }
+      ]
+    },
+    {
+      "id": "dev-04",
+      "split": "dev",
+      "category": "single_hop",
+      "query": "Why does prefix-tuning reparametrize the prefix matrix P_theta using an MLP?",
+      "expected_evidence": [
+        {
+          "target_id": "prefix-reparam",
+          "paper_filename": "prefix_tuning_2021.pdf",
+          "target_pages": [4, 5],
+          "section_hint": "4.3 Parametrization",
+          "evidence_phrases": ["unstable optimization", "MLP", "reparametrize"]
+        }
+      ]
+    },
+    {
+      "id": "dev-05",
+      "split": "dev",
+      "category": "single_hop",
+      "query": "How does RAGAS compute the faithfulness score F from extracted statements?",
+      "expected_evidence": [
+        {
+          "target_id": "ragas-faithfulness",
+          "paper_filename": "ragas_2024.pdf",
+          "target_pages": [3],
+          "section_hint": "3 Evaluation Strategies",
+          "evidence_phrases": ["S(as(q))", "v(si, c(q))", "faithfulness score"]
+        }
+      ]
+    },
+    {
+      "id": "dev-06",
+      "split": "dev",
+      "category": "comparison",
+      "query": "Compare the Natural Questions exact match accuracy between DPR and Fusion-in-Decoder.",
+      "expected_evidence": [
+        {
+          "target_id": "dpr-nq-em",
+          "paper_filename": "dpr_2020.pdf",
+          "target_pages": [7, 8],
+          "section_hint": "6.2 Results",
+          "evidence_phrases": ["41.5", "Natural Questions", "Table 4"]
+        },
+        {
+          "target_id": "fid-nq-em",
+          "paper_filename": "fid_2021.pdf",
+          "target_pages": [2, 3, 4],
+          "section_hint": "3 Method / 4 Experiments",
+          "evidence_phrases": ["48.2", "51.4", "Fusion-in-Decoder"]
+        }
+      ]
+    },
+    {
+      "id": "dev-07",
+      "split": "dev",
+      "category": "multi_hop",
+      "query": "Which off-the-shelf retriever outperformed neural dense retrievers in In-Context RALM, and what qualitative failure example of that sparse retriever is shown in DPR Appendix C?",
+      "expected_evidence": [
+        {
+          "target_id": "ralm-bm25-win",
+          "paper_filename": "incontext_ralm_2023.pdf",
+          "target_pages": [6, 7],
+          "section_hint": "5.1 BM25 Outperforms Off-the-Shelf Neural Retrievers",
+          "evidence_phrases": ["BM25 retriever clearly outperformed", "Contriever", "Spider"]
+        },
+        {
+          "target_id": "dpr-qualitative-bm25",
+          "paper_filename": "dpr_2020.pdf",
+          "target_pages": [12, 13],
+          "section_hint": "C Qualitative Analysis",
+          "evidence_phrases": ["British Cycling", "Irish Sea", "England and Ireland"]
+        }
+      ]
+    },
+    {
+      "id": "dev-08",
+      "split": "dev",
+      "category": "unanswerable",
+      "query": "What quantization bit-width and CUDA kernel block size does FlashAttention-2 use on H100 GPUs?",
+      "expected_evidence": []
+    },
+    {
+      "id": "test-01",
+      "split": "test",
+      "category": "single_hop",
+      "query": "What passage retrieval throughput in questions per second did DPR achieve with FAISS HNSW on CPU compared to BM25/Lucene?",
+      "expected_evidence": [
+        {
+          "target_id": "dpr-runtime",
+          "paper_filename": "dpr_2020.pdf",
+          "target_pages": [7],
+          "section_hint": "5.4 Run-time Efficiency",
+          "evidence_phrases": ["995.0 questions per second", "23.7 questions per second"]
+        }
+      ]
+    },
+    {
+      "id": "test-02",
+      "split": "test",
+      "category": "single_hop",
+      "query": "In DPR's ablation study on Natural Questions, how does adding one versus two BM25 hard negative passages affect in-batch negative training?",
+      "expected_evidence": [
+        {
+          "target_id": "dpr-bm25-neg",
+          "paper_filename": "dpr_2020.pdf",
+          "target_pages": [6],
+          "section_hint": "5.2 Ablation Study on Model Training",
+          "evidence_phrases": ["adding a single BM25 negative", "adding two does not help"]
+        }
+      ]
+    },
+    {
+      "id": "test-03",
+      "split": "test",
+      "category": "single_hop",
+      "query": "How do dot product, Euclidean L2 distance, and cosine similarity compare in DPR's similarity function ablation?",
+      "expected_evidence": [
+        {
+          "target_id": "dpr-sim-ablation",
+          "paper_filename": "dpr_2020.pdf",
+          "target_pages": [6, 7],
+          "section_hint": "5.2 Ablation Study / Similarity and loss",
+          "evidence_phrases": ["L2 performs comparable to dot product", "superior to cosine"]
+        }
+      ]
+    },
+    {
+      "id": "test-04",
+      "split": "test",
+      "category": "single_hop",
+      "query": "How many GPU hours does Fusion-in-Decoder require when training on fewer passages and fine-tuning on 100 passages for 1000 steps versus training on 100 passages from scratch?",
+      "expected_evidence": [
+        {
+          "target_id": "fid-gpu-hours",
+          "paper_filename": "fid_2021.pdf",
+          "target_pages": [5],
+          "section_hint": "4 Experiments / Impact of the number of training passages",
+          "evidence_phrases": ["147 GPU hours", "425 GPU hours"]
+        }
+      ]
+    },
+    {
+      "id": "test-05",
+      "split": "test",
+      "category": "single_hop",
+      "query": "Which pretrained T5 model parameter counts, optimizer, and learning rate are used in Fusion-in-Decoder?",
+      "expected_evidence": [
+        {
+          "target_id": "fid-technical",
+          "paper_filename": "fid_2021.pdf",
+          "target_pages": [4],
+          "section_hint": "4 Experiments / Technical details",
+          "evidence_phrases": ["220M and 770M", "Adam", "10−4"]
+        }
+      ]
+    },
+    {
+      "id": "test-06",
+      "split": "test",
+      "category": "single_hop",
+      "query": "What optimal retrieval query length and stride did In-Context RALM select for off-the-shelf BM25?",
+      "expected_evidence": [
+        {
+          "target_id": "ralm-bm25-params",
+          "paper_filename": "incontext_ralm_2023.pdf",
+          "target_pages": [5, 6, 7],
+          "section_hint": "5 The Effectiveness of In-Context RALM",
+          "evidence_phrases": ["32 query tokens", "s =4", "query length of"]
+        }
+      ]
+    },
+    {
+      "id": "test-07",
+      "split": "test",
+      "category": "single_hop",
+      "query": "How does In-Context RALM approximate future token probabilities when using language models as zero-shot rerankers?",
+      "expected_evidence": [
+        {
+          "target_id": "ralm-zeroshot-rerank",
+          "paper_filename": "incontext_ralm_2023.pdf",
+          "target_pages": [8, 9],
+          "section_hint": "6.1 LMs as Zero-Shot Rerankers",
+          "evidence_phrases": ["last prefix tokens", "zero-shot rerank", "GPT-2 110M"]
+        }
+      ]
+    },
+    {
+      "id": "test-08",
+      "split": "test",
+      "category": "single_hop",
+      "query": "What percentage of parameters does prefix-tuning update on table-to-text generation and what BLEU gain does it achieve over 0.1% adapter-tuning?",
+      "expected_evidence": [
+        {
+          "target_id": "prefix-table-results",
+          "paper_filename": "prefix_tuning_2021.pdf",
+          "target_pages": [6],
+          "section_hint": "6.1 Table-to-text Generation",
+          "evidence_phrases": ["0.1%", "4.1 BLEU", "30x fewer"]
+        }
+      ]
+    },
+    {
+      "id": "test-09",
+      "split": "test",
+      "category": "single_hop",
+      "query": "How does prefix-tuning compare to infix-tuning and embedding-only tuning in the intrinsic evaluation?",
+      "expected_evidence": [
+        {
+          "target_id": "prefix-intrinsic",
+          "paper_filename": "prefix_tuning_2021.pdf",
+          "target_pages": [8],
+          "section_hint": "7.2 Full vs Embedding-only / 7.3 Prefix-tuning vs Infix-tuning",
+          "evidence_phrases": ["infix-tuning", "embedding-only", "underperforms"]
+        }
+      ]
+    },
+    {
+      "id": "test-10",
+      "split": "test",
+      "category": "single_hop",
+      "query": "How does RAGAS compute Answer Relevance using generated questions and cosine similarity?",
+      "expected_evidence": [
+        {
+          "target_id": "ragas-answer-rel",
+          "paper_filename": "ragas_2024.pdf",
+          "target_pages": [3, 4],
+          "section_hint": "3 Evaluation Strategies / Answer relevance",
+          "evidence_phrases": ["potential questions", "text-embedding-ada-002", "sim(q, qi)"]
+        }
+      ]
+    },
+    {
+      "id": "test-11",
+      "split": "test",
+      "category": "single_hop",
+      "query": "What human-agreement accuracies did RAGAS achieve on WikiEval for faithfulness, answer relevance, and context relevance versus GPT Score?",
+      "expected_evidence": [
+        {
+          "target_id": "ragas-wikieval-table4",
+          "paper_filename": "ragas_2024.pdf",
+          "target_pages": [6],
+          "section_hint": "5 Experiments / Table 4",
+          "evidence_phrases": ["0.95", "0.78", "0.70", "GPT Score"]
+        }
+      ]
+    },
+    {
+      "id": "test-12",
+      "split": "test",
+      "category": "comparison",
+      "query": "Compare how Prefix-Tuning and In-Context RALM adapt frozen pretrained language models without updating base LM parameters.",
+      "expected_evidence": [
+        {
+          "target_id": "prefix-frozen-adapt",
+          "paper_filename": "prefix_tuning_2021.pdf",
+          "target_pages": [4, 5, 9],
+          "section_hint": "4.2 Method / 8 Discussion",
+          "evidence_phrases": ["parameters φ are fixed", "keeps the LM intact", "continuous"]
+        },
+        {
+          "target_id": "ralm-frozen-adapt",
+          "paper_filename": "incontext_ralm_2023.pdf",
+          "target_pages": [1, 3],
+          "section_hint": "Abstract / 2 Related Work",
+          "evidence_phrases": ["architecture unchanged", "prepending grounding documents", "without any further training"]
+        }
+      ]
+    },
+    {
+      "id": "test-13",
+      "split": "test",
+      "category": "comparison",
+      "query": "Compare the extractive BERT reader in DPR with the sequence-to-sequence T5 reader used in Fusion-in-Decoder.",
+      "expected_evidence": [
+        {
+          "target_id": "dpr-extractive-reader",
+          "paper_filename": "dpr_2020.pdf",
+          "target_pages": [7],
+          "section_hint": "6.1 End-to-end QA System",
+          "evidence_phrases": ["answer span", "Pstart", "passage selection"]
+        },
+        {
+          "target_id": "fid-seq2seq-reader",
+          "paper_filename": "fid_2021.pdf",
+          "target_pages": [3],
+          "section_hint": "3 Method / Reading",
+          "evidence_phrases": ["sequence-to-sequence", "T5", "decoder performs attention"]
+        }
+      ]
+    },
+    {
+      "id": "test-14",
+      "split": "test",
+      "category": "multi_hop",
+      "query": "What limitation of using language-modeling perplexity to evaluate RAG systems is raised in RAGAS, contrasting with In-Context RALM's perplexity evaluation on WikiText-103?",
+      "expected_evidence": [
+        {
+          "target_id": "ragas-ppl-critique",
+          "paper_filename": "ragas_2024.pdf",
+          "target_pages": [1, 2],
+          "section_hint": "1 Introduction",
+          "evidence_phrases": ["measuring perplexity", "not always predictive", "closed models"]
+        },
+        {
+          "target_id": "ralm-ppl-eval",
+          "paper_filename": "incontext_ralm_2023.pdf",
+          "target_pages": [5, 6],
+          "section_hint": "5 The Effectiveness of In-Context RALM",
+          "evidence_phrases": ["WikiText-103", "word ppl", "perplexity"]
+        }
+      ]
+    },
+    {
+      "id": "test-15",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "What are the exact clinical trial dosages and FDA phase-3 survival outcomes of the mRNA-4157 melanoma vaccine?",
+      "expected_evidence": []
+    },
+    {
+      "id": "test-16",
+      "split": "test",
+      "category": "unanswerable",
+      "query": "How does PostgreSQL 17 B-tree vacuuming optimize multi-column GIN index locks?",
+      "expected_evidence": []
+    }
+  ]
+}

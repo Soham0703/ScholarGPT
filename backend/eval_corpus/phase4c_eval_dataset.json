@@ -1,0 +1,220 @@
+{
+  "dataset_name": "scholargpt_phase4c_contradiction_kg_eval",
+  "version": "1.0.0",
+  "description": "Separate Phase 4C evaluation suite combining (A) controlled synthetic contradiction cases covering every classification boundary and (B) real 5-paper CC BY 4.0 corpus runs for contradiction false-positive auditing and knowledge graph provenance/normalization.",
+  "notes": [
+    "Controlled synthetic cases evaluate classification boundary behavior deterministically without fabricating nonexistent direct contradictions inside the 5 CC BY 4.0 papers.",
+    "Real-corpus cases evaluate the actual 5 CC BY 4.0 papers (dpr_2020.pdf, fid_2021.pdf, incontext_ralm_2023.pdf, prefix_tuning_2021.pdf, ragas_2024.pdf) honestly and report false direct-contradiction rate, KG provenance, entity normalization, 3-paper connections, and workspace isolation."
+  ],
+  "controlled_cases": [
+    {
+      "id": "c4c-01",
+      "scenario": "genuine_conflicting_claim",
+      "expected_classification": "direct_contradiction",
+      "should_detect_candidate": true,
+      "paper_a": {
+        "filename": "synth_direct_a.pdf",
+        "title": "Empirical Study A on In-Batch Contrastive Retrieval",
+        "lines": [
+          "Experiments",
+          "We evaluate Dense Passage Retrieval (DPR) on Natural Questions using Exact Match (EM).",
+          "In controlled Natural Questions experiments, Dense Passage Retrieval consistently outperforms BM25 and significantly improves Exact Match (EM) accuracy to 41.5%."
+        ]
+      },
+      "paper_b": {
+        "filename": "synth_direct_b.pdf",
+        "title": "Empirical Study B on Dense Retrieval Failures",
+        "lines": [
+          "Experiments",
+          "We evaluate Dense Passage Retrieval (DPR) on Natural Questions using Exact Match (EM).",
+          "In controlled Natural Questions experiments, Dense Passage Retrieval consistently underperforms BM25 and degrades Exact Match (EM) accuracy to 28.4%."
+        ]
+      }
+    },
+    {
+      "id": "c4c-02",
+      "scenario": "dataset_explained_difference",
+      "expected_classification": "contextual_disagreement",
+      "should_detect_candidate": true,
+      "paper_a": {
+        "filename": "synth_ctx_a.pdf",
+        "title": "Benchmark Evaluation on Natural Questions",
+        "lines": [
+          "Results",
+          "We evaluate Dense Passage Retrieval on Natural Questions using Exact Match (EM).",
+          "Dense Passage Retrieval improves Exact Match (EM) score on Natural Questions to 44.2% with Wikipedia passages."
+        ]
+      },
+      "paper_b": {
+        "filename": "synth_ctx_b.pdf",
+        "title": "Benchmark Evaluation on SQuAD 2.0",
+        "lines": [
+          "Results",
+          "We evaluate Dense Passage Retrieval on SQuAD 2.0 using Exact Match (EM).",
+          "On SQuAD 2.0, Dense Passage Retrieval underperforms BM25 and achieves lower Exact Match (EM) at 29.1%."
+        ]
+      }
+    },
+    {
+      "id": "c4c-03",
+      "scenario": "methodological_disagreement",
+      "expected_classification": "methodological_disagreement",
+      "should_detect_candidate": true,
+      "paper_a": {
+        "filename": "synth_meth_a.pdf",
+        "title": "Generative Reader Analysis with Fusion-in-Decoder",
+        "lines": [
+          "Results",
+          "Using Fusion-in-Decoder with T5-base on Natural Questions improves Exact Match (EM) to 48.2%.",
+          "Fusion-in-Decoder outperforms extractive readers and achieves higher Exact Match (EM) accuracy."
+        ]
+      },
+      "paper_b": {
+        "filename": "synth_meth_b.pdf",
+        "title": "Frozen In-Context RALM Study",
+        "lines": [
+          "Results",
+          "Using In-Context RALM on Natural Questions underperforms parametric fine-tuned readers with lower Exact Match (EM) of 33.1%.",
+          "In-Context RALM fails to match supervised multi-passage fusion on Exact Match (EM)."
+        ]
+      }
+    },
+    {
+      "id": "c4c-04",
+      "scenario": "non_comparable_similar_metrics",
+      "expected_classification": "apparent_contradiction",
+      "should_detect_candidate": true,
+      "paper_a": {
+        "filename": "synth_metric_a.pdf",
+        "title": "Perplexity Study on Retrieval-Augmented Modeling",
+        "lines": [
+          "Evaluation",
+          "In WikiText-103 evaluation, In-Context RALM significantly improves Perplexity (PPL) from 29.6 to 23.4 and appears reliable.",
+          "Lower Perplexity confirms retrieval benefits generation quality."
+        ]
+      },
+      "paper_b": {
+        "filename": "synth_metric_b.pdf",
+        "title": "Reference-Free Faithfulness Study",
+        "lines": [
+          "Evaluation",
+          "Using Reference-Free Evaluation with RAGAS on WikiText-103 style passages, automated Perplexity metrics fail and show lower Faithfulness correlation (0.41).",
+          "Perplexity alone is unreliable and insufficient for measuring Faithfulness."
+        ]
+      }
+    },
+    {
+      "id": "c4c-05",
+      "scenario": "apparent_contradiction_resolved_by_context",
+      "expected_classification": "apparent_contradiction",
+      "should_detect_candidate": true,
+      "paper_a": {
+        "filename": "synth_app_a.pdf",
+        "title": "Large Batch In-Batch Negatives Study",
+        "lines": [
+          "Ablation",
+          "When training Dense Passage Retrieval with in-batch negatives at batch size of 128 on Natural Questions, adding BM25 negatives is unnecessary and improves no further.",
+          "In-batch negatives are sufficient and effective for Natural Questions Exact Match (EM) accuracy."
+        ]
+      },
+      "paper_b": {
+        "filename": "synth_app_b.pdf",
+        "title": "Small Batch Hard Negatives Study",
+        "lines": [
+          "Ablation",
+          "When training Dense Passage Retrieval on Natural Questions with small batch size without large in-batch negatives, relying only on random negatives fails and degrades Exact Match (EM) unless BM25 negatives are added.",
+          "Without BM25 negatives under small batches, Dense Passage Retrieval is insufficient and underperforms."
+        ]
+      }
+    },
+    {
+      "id": "c4c-06",
+      "scenario": "insufficient_evidence",
+      "expected_classification": "insufficient_evidence",
+      "should_detect_candidate": false,
+      "paper_a": {
+        "filename": "synth_insuf_a.pdf",
+        "title": "Preliminary Notes on Retrieval Setup A",
+        "lines": [
+          "Notes",
+          "Our preliminary prototype observed 52.0 score on an internal split.",
+          "Further hyperparameter benchmarking was deferred."
+        ]
+      },
+      "paper_b": {
+        "filename": "synth_insuf_b.pdf",
+        "title": "Preliminary Notes on Retrieval Setup B",
+        "lines": [
+          "Notes",
+          "Our preliminary prototype observed 61.5 score on another proprietary split.",
+          "Baseline model architecture details were omitted in this short note."
+        ]
+      }
+    },
+    {
+      "id": "c4c-07",
+      "scenario": "historical_background_negative_control",
+      "expected_classification": "insufficient_evidence",
+      "should_detect_candidate": false,
+      "paper_a": {
+        "filename": "synth_hist_a.pdf",
+        "title": "Generative Passage Aggregation Experiments",
+        "lines": [
+          "Results",
+          "In our Natural Questions experiments, retrieval accuracy rises steadily as more evidence passages are supplied to the generator."
+        ]
+      },
+      "paper_b": {
+        "filename": "synth_hist_b.pdf",
+        "title": "Survey of Early Pre-2019 Retrieval Baselines",
+        "lines": [
+          "Background",
+          "Prior work before ORQA (Lee et al., 2019) had never been shown to beat lexical matching on Natural Questions without extra pretraining."
+        ]
+      }
+    },
+    {
+      "id": "c4c-08",
+      "scenario": "compatible_neutral_overlap_negative_control",
+      "expected_classification": "insufficient_evidence",
+      "should_detect_candidate": false,
+      "paper_a": {
+        "filename": "synth_compat_a.pdf",
+        "title": "Efficiency Analysis of Continuous Prompts",
+        "lines": [
+          "Abstract",
+          "Updating 0.1% prefix parameters preserves frozen transformer checkpoints while reaching strong performance on unseen generation topics."
+        ]
+      },
+      "paper_b": {
+        "filename": "synth_compat_b.pdf",
+        "title": "Dual-Encoder Passage Index Scaling",
+        "lines": [
+          "Introduction",
+          "By pairing a modern reader with learned dense representations over Natural Questions, multi-component pipelines can be simplified."
+        ]
+      }
+    }
+  ],
+  "real_corpus_checks": {
+    "three_paper_relationship": {
+      "paper_files": ["dpr_2020.pdf", "fid_2021.pdf", "incontext_ralm_2023.pdf"],
+      "expected_shared_entities": [
+        "dataset:natural_questions",
+        "method:bm25",
+        "method:dense_passage_retrieval"
+      ],
+      "expected_citation_edges": [
+        ["fid_2021.pdf", "dpr_2020.pdf"],
+        ["incontext_ralm_2023.pdf", "dpr_2020.pdf"]
+      ]
+    },
+    "normalization_pairs": [
+      ["DPR", "Dense Passage Retrieval", "Method", true],
+      ["NQ", "Natural Questions", "Dataset", true],
+      ["Prefix-Tuning", "Fine-Tuning", "Method", false],
+      ["Exact Match", "F1 Score", "EvaluationMetric", false],
+      ["SQuAD v1.1", "SQuAD 2.0", "Dataset", false]
+    ]
+  }
+}

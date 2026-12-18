@@ -1,0 +1,208 @@
+{
+  "dataset_name": "scholargpt_phase4b_comparison_eval",
+  "version": "1.0.0",
+  "description": "Manually inspectable Phase 4B comparison benchmark over the 5 CC BY 4.0 corpus papers plus one controlled incomplete-paper case for deterministic Not-Reported verification.",
+  "cases": [
+    {
+      "id": "cmp-01",
+      "scenario": "similar_methodologies",
+      "paper_files": ["dpr_2020.pdf", "fid_2021.pdf"],
+      "dimensions": [
+        "research_problem",
+        "methodology",
+        "architecture",
+        "datasets_setup",
+        "metrics_results",
+        "key_findings",
+        "limitations_assumptions",
+        "similarities_differences"
+      ],
+      "expected_slots": [
+        {
+          "dimension": "methodology",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["dual-encoder", "in-batch", "BERT", "passage"]
+        },
+        {
+          "dimension": "methodology",
+          "paper_file": "fid_2021.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["Fusion-in-Decoder", "processed independently", "decoder", "T5"]
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["Natural Questions", "TriviaQA", "Wikipedia"]
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "fid_2021.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["Natural Questions", "TriviaQA", "SQuAD"]
+        }
+      ],
+      "distinction_markers": {
+        "dpr_2020.pdf": ["dual-encoder", "BERT", "dot product", "in-batch"],
+        "fid_2021.pdf": ["T5", "sequence-to-sequence", "decoder"]
+      }
+    },
+    {
+      "id": "cmp-02",
+      "scenario": "different_methodologies_and_superficial_terminology",
+      "paper_files": ["prefix_tuning_2021.pdf", "incontext_ralm_2023.pdf"],
+      "dimensions": [
+        "methodology",
+        "architecture",
+        "datasets_setup",
+        "metrics_results",
+        "similarities_differences"
+      ],
+      "expected_slots": [
+        {
+          "dimension": "methodology",
+          "paper_file": "prefix_tuning_2021.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["prefix", "continuous", "MLP", "frozen", "fixed"]
+        },
+        {
+          "dimension": "methodology",
+          "paper_file": "incontext_ralm_2023.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["retrieval", "prepending", "unchanged", "stride", "BM25"]
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "prefix_tuning_2021.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["E2E", "DART", "WebNLG", "XSUM"]
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "incontext_ralm_2023.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["WikiText-103", "RealNews", "PILE"]
+        }
+      ],
+      "distinction_markers": {
+        "prefix_tuning_2021.pdf": ["prefix", "continuous", "MLP"],
+        "incontext_ralm_2023.pdf": ["prepending", "BM25", "WikiText-103"]
+      }
+    },
+    {
+      "id": "cmp-03",
+      "scenario": "different_experimental_datasets",
+      "paper_files": ["prefix_tuning_2021.pdf", "ragas_2024.pdf"],
+      "dimensions": ["research_problem", "datasets_setup", "metrics_results"],
+      "expected_slots": [
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "prefix_tuning_2021.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["E2E", "DART", "WebNLG", "XSUM"]
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "ragas_2024.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["WikiEval", "evaluation"]
+        },
+        {
+          "dimension": "metrics_results",
+          "paper_file": "ragas_2024.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["faithfulness", "answer relevance", "0.95", "WikiEval"]
+        }
+      ]
+    },
+    {
+      "id": "cmp-04",
+      "scenario": "reported_vs_unreported_metrics",
+      "paper_files": ["dpr_2020.pdf", "incontext_ralm_2023.pdf"],
+      "dimensions": ["metrics_results", "datasets_setup", "limitations_assumptions"],
+      "expected_slots": [
+        {
+          "dimension": "metrics_results",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["41.5", "accuracy", "Natural Questions", "995.0"]
+        },
+        {
+          "dimension": "metrics_results",
+          "paper_file": "incontext_ralm_2023.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["perplexity", "ppl", "WikiText-103", "BM25"]
+        }
+      ]
+    },
+    {
+      "id": "cmp-05",
+      "scenario": "missing_dimension_not_reported",
+      "synthetic_incomplete_paper": {
+        "filename": "minimal_note.pdf",
+        "title": "Minimal Lexical Matching Note",
+        "pages": [
+          [
+            "1 Introduction and Problem",
+            "This conceptual research note addresses the open problem and motivation of vocabulary mismatch in lexical search.",
+            "Our conceptual objective focuses on addressing synonym gaps across technical queries without empirical experiments.",
+            "The proposed note introduces a heuristic tokenization challenge and leaves datasets, models, and metrics to future work."
+          ]
+        ]
+      },
+      "paper_files": ["dpr_2020.pdf"],
+      "dimensions": ["research_problem", "datasets_setup", "metrics_results", "similarities_differences"],
+      "expected_slots": [
+        {
+          "dimension": "research_problem",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["retrieval", "open-domain", "DPR", "passage"]
+        },
+        {
+          "dimension": "research_problem",
+          "paper_file": "minimal_note.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["vocabulary mismatch", "problem", "objective"]
+        },
+        {
+          "dimension": "datasets_setup",
+          "paper_file": "minimal_note.pdf",
+          "expected_status": "not_reported"
+        },
+        {
+          "dimension": "metrics_results",
+          "paper_file": "minimal_note.pdf",
+          "expected_status": "not_reported"
+        }
+      ]
+    },
+    {
+      "id": "cmp-06",
+      "scenario": "three_paper_comparison",
+      "paper_files": ["dpr_2020.pdf", "fid_2021.pdf", "ragas_2024.pdf"],
+      "dimensions": ["research_problem", "metrics_results", "similarities_differences"],
+      "expected_slots": [
+        {
+          "dimension": "research_problem",
+          "paper_file": "dpr_2020.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["retrieval", "open-domain", "passage"]
+        },
+        {
+          "dimension": "research_problem",
+          "paper_file": "fid_2021.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["generative", "open domain", "passage"]
+        },
+        {
+          "dimension": "research_problem",
+          "paper_file": "ragas_2024.pdf",
+          "expected_status": "supported",
+          "required_any_phrases": ["evaluation", "RAG", "faithfulness", "Retrieval Augmented"]
+        }
+      ]
+    }
+  ]
+}

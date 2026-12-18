@@ -1,0 +1,1915 @@
+{
+  "run_id": "c9bb7d26-f3a3-4341-959e-621ddb200619",
+  "timestamp_utc": "2026-12-17T16:16:17.826946+00:00",
+  "phase": "4A_multi_hop",
+  "dataset": {
+    "name": "scholargpt_acl_ccby_eval",
+    "version": "1.0.0",
+    "split": "dev",
+    "total_questions": 8,
+    "corpus_chunks": 205
+  },
+  "retrieval_comparison": {
+    "single_pass": {
+      "mode_label": "single_pass_hybrid_rerank",
+      "answerable_count": 7,
+      "repetitions": 3,
+      "metrics": {
+        "micro_target_coverage_at_5": 0.8889,
+        "micro_target_coverage_at_10": 0.8889,
+        "targets_covered_at_5": "8/9",
+        "targets_covered_at_10": "8/9",
+        "recall_at_5": 0.9286,
+        "recall_at_10": 0.9286,
+        "precision_at_5": 0.4,
+        "mrr_at_10": 0.9286,
+        "ndcg_at_10": 0.8745,
+        "mean_candidates_returned": 10
+      },
+      "by_category": {
+        "single_hop": {
+          "count": 5,
+          "target_coverage_at_10": "5/5",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.36,
+          "mrr_at_10": 0.9,
+          "ndcg_at_10": 0.9262,
+          "mean_latency_ms": 330.71
+        },
+        "comparison": {
+          "count": 1,
+          "target_coverage_at_10": "2/2",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.8,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8772,
+          "mean_latency_ms": 274.11
+        },
+        "multi_hop": {
+          "count": 1,
+          "target_coverage_at_10": "1/2",
+          "recall_at_5": 0.5,
+          "recall_at_10": 0.5,
+          "precision_at_5": 0.2,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.6131,
+          "mean_latency_ms": 249.26
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 317.17,
+        "median_ms": 286.46,
+        "p95_ms": 404.52
+      },
+      "failure_count": 1,
+      "failure_breakdown": {
+        "runtime_errors": 0,
+        "total_retrieval_misses": 0,
+        "partial_retrieval_misses": 1
+      },
+      "failures": [
+        {
+          "question_id": "dev-07",
+          "category": "multi_hop",
+          "miss_type": "partial_miss",
+          "recall_at_10": 0.5,
+          "mrr_at_10": 1.0
+        }
+      ]
+    },
+    "multi_hop": {
+      "mode_label": "multi_hop_hybrid_rerank",
+      "answerable_count": 7,
+      "repetitions": 3,
+      "metrics": {
+        "micro_target_coverage_at_5": 0.8889,
+        "micro_target_coverage_at_10": 1.0,
+        "targets_covered_at_5": "8/9",
+        "targets_covered_at_10": "9/9",
+        "recall_at_5": 0.9286,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.3714,
+        "mrr_at_10": 0.9286,
+        "ndcg_at_10": 0.8998,
+        "mean_candidates_returned": 9.57
+      },
+      "by_category": {
+        "single_hop": {
+          "count": 5,
+          "target_coverage_at_10": "5/5",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.36,
+          "mrr_at_10": 0.9,
+          "ndcg_at_10": 0.9262,
+          "mean_latency_ms": 338.38
+        },
+        "comparison": {
+          "count": 1,
+          "target_coverage_at_10": "2/2",
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.6,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8503,
+          "mean_latency_ms": 572.42
+        },
+        "multi_hop": {
+          "count": 1,
+          "target_coverage_at_10": "2/2",
+          "recall_at_5": 0.5,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.2,
+          "mrr_at_10": 1.0,
+          "ndcg_at_10": 0.8175,
+          "mean_latency_ms": 542.45
+        }
+      },
+      "latency_ms": {
+        "mean_ms": 390.67,
+        "median_ms": 356.3,
+        "p95_ms": 576.16
+      },
+      "failure_count": 0,
+      "failure_breakdown": {
+        "runtime_errors": 0,
+        "total_retrieval_misses": 0,
+        "partial_retrieval_misses": 0
+      },
+      "failures": []
+    },
+    "deltas": {
+      "single_hop_regressions": [],
+      "single_hop_improvements": [],
+      "multi_hop_and_comparison_deltas": [
+        {
+          "question_id": "dev-06",
+          "category": "comparison",
+          "single_pass": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_10": 0.8772
+          },
+          "multi_hop": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_10": 0.8503,
+            "strategy": "decomposed_aspects",
+            "bridge_terms": [],
+            "subqueries": [
+              "Natural Questions exact match accuracy DPR",
+              "Natural Questions exact match accuracy Fusion-in-Decoder"
+            ]
+          },
+          "delta": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": -0.0269
+          }
+        },
+        {
+          "question_id": "dev-07",
+          "category": "multi_hop",
+          "single_pass": {
+            "recall_at_5": 0.5,
+            "recall_at_10": 0.5,
+            "mrr_at_10": 1.0,
+            "ndcg_at_10": 0.6131
+          },
+          "multi_hop": {
+            "recall_at_5": 0.5,
+            "recall_at_10": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_10": 0.8175,
+            "strategy": "bridge",
+            "bridge_terms": [
+              "BM25",
+              "2022a"
+            ],
+            "subqueries": [
+              "Which off-the-shelf retriever outperformed neural dense retrievers in In-Context RALM",
+              "what qualitative failure example of BM25 sparse retriever is shown in DPR Appendix C? 2022a"
+            ]
+          },
+          "delta": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.5,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.2044
+          }
+        }
+      ]
+    }
+  },
+  "retrieval_per_query": {
+    "single_pass": [
+      {
+        "question_id": "dev-01",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "How does DPR use in-batch negatives during dual-encoder training?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "How does DPR use in-batch negatives during dual-encoder training?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "first_relevant_rank": 2,
+        "latency_ms": 418.5,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "7 Related Work",
+            "page_start": 9,
+            "page_end": 9,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9952741861343384
+          },
+          {
+            "rank": 2,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "3.2 Training",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9942029118537903
+          },
+          {
+            "rank": 3,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "5.2 Ablation Study on Model Training",
+            "page_start": 6,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.8406402468681335
+          },
+          {
+            "rank": 4,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "2018. Denoising distantly supervised open-domain",
+            "page_start": 12,
+            "page_end": 13,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.7979377508163452
+          },
+          {
+            "rank": 5,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "1 Introduction",
+            "page_start": 2,
+            "page_end": 2,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.7675522565841675
+          }
+        ]
+      },
+      {
+        "question_id": "dev-02",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "How does Fusion-in-Decoder process retrieved passages in its encoder and decoder?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "How does Fusion-in-Decoder process retrieved passages in its encoder and decoder?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "first_relevant_rank": 1,
+        "latency_ms": 363.69,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "fid_2021.pdf",
+            "section": "3 Method",
+            "page_start": 3,
+            "page_end": 3,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.996188223361969
+          },
+          {
+            "rank": 2,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "3.2 Encoder-Decoder Architecture",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.5756430625915527
+          },
+          {
+            "rank": 3,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 4,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.4826008081436157
+          },
+          {
+            "rank": 4,
+            "paper_filename": "fid_2021.pdf",
+            "section": "1 Introduction",
+            "page_start": 1,
+            "page_end": 2,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.4007684886455536
+          },
+          {
+            "rank": 5,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.38785791397094727
+          }
+        ]
+      },
+      {
+        "question_id": "dev-03",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "What are retrieval stride s and retrieval query length l in In-Context RALM?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "What are retrieval stride s and retrieval query length l in In-Context RALM?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.4,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "first_relevant_rank": 1,
+        "latency_ms": 285.89,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "3.2 RALM Design Choices",
+            "page_start": 4,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9993705153465271
+          },
+          {
+            "rank": 2,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "3.2 RALM Design Choices",
+            "page_start": 4,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9993342757225037
+          },
+          {
+            "rank": 3,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5.1 BM25 Outperforms Off-the-Shelf Neural",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.997556209564209
+          },
+          {
+            "rank": 4,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5.2 Frequent Retrieval Improves",
+            "page_start": 7,
+            "page_end": 8,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9958668947219849
+          },
+          {
+            "rank": 5,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9879607558250427
+          }
+        ]
+      },
+      {
+        "question_id": "dev-04",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "Why does prefix-tuning reparametrize the prefix matrix P_theta using an MLP?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "Why does prefix-tuning reparametrize the prefix matrix P_theta using an MLP?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.6,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "first_relevant_rank": 1,
+        "latency_ms": 303.62,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "4.2 Method",
+            "page_start": 4,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.8725964426994324
+          },
+          {
+            "rank": 2,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "4.2 Method",
+            "page_start": 5,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.7268421053886414
+          },
+          {
+            "rank": 3,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "8 Discussion",
+            "page_start": 9,
+            "page_end": 9,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.03037846088409424
+          },
+          {
+            "rank": 4,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "5.2 Methods",
+            "page_start": 5,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.018650030717253685
+          },
+          {
+            "rank": 5,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.01209066528826952
+          }
+        ]
+      },
+      {
+        "question_id": "dev-05",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "How does RAGAS compute the faithfulness score F from extracted statements?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "How does RAGAS compute the faithfulness score F from extracted statements?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.4,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "first_relevant_rank": 1,
+        "latency_ms": 281.86,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "3 Evaluation Strategies",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9627657532691956
+          },
+          {
+            "rank": 2,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "7 Conclusions",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.44902491569519043
+          },
+          {
+            "rank": 3,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "3 Evaluation Strategies",
+            "page_start": 3,
+            "page_end": 3,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.29623258113861084
+          },
+          {
+            "rank": 4,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.13161185383796692
+          },
+          {
+            "rank": 5,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "6 Python API",
+            "page_start": 6,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.07413145154714584
+          }
+        ]
+      },
+      {
+        "question_id": "dev-06",
+        "split": "dev",
+        "category": "comparison",
+        "query": "Compare the Natural Questions exact match accuracy between DPR and Fusion-in-Decoder.",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "Compare the Natural Questions exact match accuracy between DPR and Fusion-in-Decoder"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 2,
+        "targets_covered_at_10": 2,
+        "total_targets": 2,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.8,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.8772,
+        "first_relevant_rank": 1,
+        "latency_ms": 274.11,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 4,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9960319399833679
+          },
+          {
+            "rank": 2,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9541842937469482
+          },
+          {
+            "rank": 3,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 4,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9275954365730286
+          },
+          {
+            "rank": 4,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "5.2 Ablation Study on Model Training",
+            "page_start": 6,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9020293951034546
+          },
+          {
+            "rank": 5,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "2018. Denoising distantly supervised open-domain",
+            "page_start": 12,
+            "page_end": 12,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.8026524186134338
+          }
+        ]
+      },
+      {
+        "question_id": "dev-07",
+        "split": "dev",
+        "category": "multi_hop",
+        "query": "Which off-the-shelf retriever outperformed neural dense retrievers in In-Context RALM, and what qualitative failure example of that sparse retriever is shown in DPR Appendix C?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "Which off-the-shelf retriever outperformed neural dense retrievers in In-Context RALM, and what qualitative failure example of that sparse retriever is shown in DPR Appendix C?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 2,
+        "recall_at_5": 0.5,
+        "recall_at_10": 0.5,
+        "precision_at_5": 0.2,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.6131,
+        "first_relevant_rank": 1,
+        "latency_ms": 249.26,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5.1 BM25 Outperforms Off-the-Shelf Neural",
+            "page_start": 6,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9987899661064148
+          },
+          {
+            "rank": 2,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5.1 BM25 Outperforms Off-the-Shelf Neural",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9820702075958252
+          },
+          {
+            "rank": 3,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5 The Effectiveness of In-Context RALM",
+            "page_start": 5,
+            "page_end": 6,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9690593481063843
+          },
+          {
+            "rank": 4,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "1 Introduction",
+            "page_start": 1,
+            "page_end": 2,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.8849280476570129
+          },
+          {
+            "rank": 5,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "1 Introduction",
+            "page_start": 2,
+            "page_end": 2,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.5707494020462036
+          }
+        ]
+      },
+      {
+        "question_id": "dev-08",
+        "split": "dev",
+        "category": "unanswerable",
+        "query": "What quantization bit-width and CUDA kernel block size does FlashAttention-2 use on H100 GPUs?",
+        "answerable": false,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "What quantization bit-width and CUDA kernel block size does FlashAttention-2 use on H100 GPUs?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": null,
+        "targets_covered_at_10": null,
+        "total_targets": null,
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": null,
+        "mrr_at_10": null,
+        "ndcg_at_10": null,
+        "first_relevant_rank": null,
+        "latency_ms": 360.41,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "10. The table-to-text models are trained on TITAN",
+            "page_start": 5,
+            "page_end": 6,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.0005047334125265479
+          },
+          {
+            "rank": 2,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "7.1 Prefix Length",
+            "page_start": 7,
+            "page_end": 8,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.0003352935891598463
+          },
+          {
+            "rank": 3,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "100. We use a batch size of 5 for prefix-tuning",
+            "page_start": 13,
+            "page_end": 14,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.00029471819289028645
+          },
+          {
+            "rank": 4,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "3.2 Encoder-Decoder Architecture",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.00022718345280736685
+          },
+          {
+            "rank": 5,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "6.1 End-to-end QA System",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.00011672673281282187
+          }
+        ]
+      }
+    ],
+    "multi_hop": [
+      {
+        "question_id": "dev-01",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "How does DPR use in-batch negatives during dual-encoder training?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "How does DPR use in-batch negatives during dual-encoder training?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309,
+        "first_relevant_rank": 2,
+        "latency_ms": 297.74,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "7 Related Work",
+            "page_start": 9,
+            "page_end": 9,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9952741861343384
+          },
+          {
+            "rank": 2,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "3.2 Training",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9942029118537903
+          },
+          {
+            "rank": 3,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "5.2 Ablation Study on Model Training",
+            "page_start": 6,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.8406402468681335
+          },
+          {
+            "rank": 4,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "2018. Denoising distantly supervised open-domain",
+            "page_start": 12,
+            "page_end": 13,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.7979377508163452
+          },
+          {
+            "rank": 5,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "1 Introduction",
+            "page_start": 2,
+            "page_end": 2,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.7675522565841675
+          }
+        ]
+      },
+      {
+        "question_id": "dev-02",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "How does Fusion-in-Decoder process retrieved passages in its encoder and decoder?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "How does Fusion-in-Decoder process retrieved passages in its encoder and decoder?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "first_relevant_rank": 1,
+        "latency_ms": 377.92,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "fid_2021.pdf",
+            "section": "3 Method",
+            "page_start": 3,
+            "page_end": 3,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.996188223361969
+          },
+          {
+            "rank": 2,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "3.2 Encoder-Decoder Architecture",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.5756430625915527
+          },
+          {
+            "rank": 3,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 4,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.4826008081436157
+          },
+          {
+            "rank": 4,
+            "paper_filename": "fid_2021.pdf",
+            "section": "1 Introduction",
+            "page_start": 1,
+            "page_end": 2,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.4007684886455536
+          },
+          {
+            "rank": 5,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.38785791397094727
+          }
+        ]
+      },
+      {
+        "question_id": "dev-03",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "What are retrieval stride s and retrieval query length l in In-Context RALM?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "What are retrieval stride s and retrieval query length l in In-Context RALM?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.4,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "first_relevant_rank": 1,
+        "latency_ms": 375.88,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "3.2 RALM Design Choices",
+            "page_start": 4,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9993705153465271
+          },
+          {
+            "rank": 2,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "3.2 RALM Design Choices",
+            "page_start": 4,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9993342757225037
+          },
+          {
+            "rank": 3,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5.1 BM25 Outperforms Off-the-Shelf Neural",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.997556209564209
+          },
+          {
+            "rank": 4,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5.2 Frequent Retrieval Improves",
+            "page_start": 7,
+            "page_end": 8,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9958668947219849
+          },
+          {
+            "rank": 5,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9879607558250427
+          }
+        ]
+      },
+      {
+        "question_id": "dev-04",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "Why does prefix-tuning reparametrize the prefix matrix P_theta using an MLP?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "Why does prefix-tuning reparametrize the prefix matrix P_theta using an MLP?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.6,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "first_relevant_rank": 1,
+        "latency_ms": 339.35,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "4.2 Method",
+            "page_start": 4,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.8725964426994324
+          },
+          {
+            "rank": 2,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "4.2 Method",
+            "page_start": 5,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.7268421053886414
+          },
+          {
+            "rank": 3,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "8 Discussion",
+            "page_start": 9,
+            "page_end": 9,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.03037846088409424
+          },
+          {
+            "rank": 4,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "5.2 Methods",
+            "page_start": 5,
+            "page_end": 5,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.018650030717253685
+          },
+          {
+            "rank": 5,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.01209066528826952
+          }
+        ]
+      },
+      {
+        "question_id": "dev-05",
+        "split": "dev",
+        "category": "single_hop",
+        "query": "How does RAGAS compute the faithfulness score F from extracted statements?",
+        "answerable": true,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "How does RAGAS compute the faithfulness score F from extracted statements?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 1,
+        "total_targets": 1,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.4,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "first_relevant_rank": 1,
+        "latency_ms": 301.03,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "3 Evaluation Strategies",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9627657532691956
+          },
+          {
+            "rank": 2,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "7 Conclusions",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.44902491569519043
+          },
+          {
+            "rank": 3,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "3 Evaluation Strategies",
+            "page_start": 3,
+            "page_end": 3,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.29623258113861084
+          },
+          {
+            "rank": 4,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "Abstract",
+            "page_start": 1,
+            "page_end": 1,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.13161185383796692
+          },
+          {
+            "rank": 5,
+            "paper_filename": "ragas_2024.pdf",
+            "section": "6 Python API",
+            "page_start": 6,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.07413145154714584
+          }
+        ]
+      },
+      {
+        "question_id": "dev-06",
+        "split": "dev",
+        "category": "comparison",
+        "query": "Compare the Natural Questions exact match accuracy between DPR and Fusion-in-Decoder.",
+        "answerable": true,
+        "multi_hop_triggered": true,
+        "strategy": "decomposed_aspects",
+        "hops_executed": 2,
+        "bridge_terms": [],
+        "subqueries": [
+          "Natural Questions exact match accuracy DPR",
+          "Natural Questions exact match accuracy Fusion-in-Decoder"
+        ],
+        "candidates_returned": 8,
+        "targets_covered_at_5": 2,
+        "targets_covered_at_10": 2,
+        "total_targets": 2,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.6,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.8503,
+        "first_relevant_rank": 1,
+        "latency_ms": 572.42,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              2
+            ],
+            "rerank_score": 0.9971237778663635
+          },
+          {
+            "rank": 2,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "2018. Denoising distantly supervised open-domain",
+            "page_start": 12,
+            "page_end": 12,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9965672492980957
+          },
+          {
+            "rank": 3,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "5.1 Main Results",
+            "page_start": 5,
+            "page_end": 5,
+            "hop_numbers": [
+              1,
+              2
+            ],
+            "rerank_score": 0.9964300990104675
+          },
+          {
+            "rank": 4,
+            "paper_filename": "fid_2021.pdf",
+            "section": "4 Experiments",
+            "page_start": 4,
+            "page_end": 5,
+            "hop_numbers": [
+              2
+            ],
+            "rerank_score": 0.9958871006965637
+          },
+          {
+            "rank": 5,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "6.2 Results",
+            "page_start": 8,
+            "page_end": 8,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9943612813949585
+          }
+        ]
+      },
+      {
+        "question_id": "dev-07",
+        "split": "dev",
+        "category": "multi_hop",
+        "query": "Which off-the-shelf retriever outperformed neural dense retrievers in In-Context RALM, and what qualitative failure example of that sparse retriever is shown in DPR Appendix C?",
+        "answerable": true,
+        "multi_hop_triggered": true,
+        "strategy": "bridge",
+        "hops_executed": 2,
+        "bridge_terms": [
+          "BM25",
+          "2022a"
+        ],
+        "subqueries": [
+          "Which off-the-shelf retriever outperformed neural dense retrievers in In-Context RALM",
+          "what qualitative failure example of BM25 sparse retriever is shown in DPR Appendix C? 2022a"
+        ],
+        "candidates_returned": 9,
+        "targets_covered_at_5": 1,
+        "targets_covered_at_10": 2,
+        "total_targets": 2,
+        "recall_at_5": 0.5,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 0.8175,
+        "first_relevant_rank": 1,
+        "latency_ms": 542.45,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5.1 BM25 Outperforms Off-the-Shelf Neural",
+            "page_start": 6,
+            "page_end": 7,
+            "hop_numbers": [
+              1,
+              2
+            ],
+            "rerank_score": 0.9997277855873108
+          },
+          {
+            "rank": 2,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "5.3 Qualitative Analysis",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              2
+            ],
+            "rerank_score": 0.9940999150276184
+          },
+          {
+            "rank": 3,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5.1 BM25 Outperforms Off-the-Shelf Neural",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9986883997917175
+          },
+          {
+            "rank": 4,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "5.2 Ablation Study on Model Training",
+            "page_start": 6,
+            "page_end": 7,
+            "hop_numbers": [
+              2
+            ],
+            "rerank_score": 0.7130171060562134
+          },
+          {
+            "rank": 5,
+            "paper_filename": "incontext_ralm_2023.pdf",
+            "section": "5 The Effectiveness of In-Context RALM",
+            "page_start": 5,
+            "page_end": 6,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.9966793060302734
+          }
+        ]
+      },
+      {
+        "question_id": "dev-08",
+        "split": "dev",
+        "category": "unanswerable",
+        "query": "What quantization bit-width and CUDA kernel block size does FlashAttention-2 use on H100 GPUs?",
+        "answerable": false,
+        "multi_hop_triggered": false,
+        "strategy": "single_hop",
+        "hops_executed": 1,
+        "bridge_terms": [],
+        "subqueries": [
+          "What quantization bit-width and CUDA kernel block size does FlashAttention-2 use on H100 GPUs?"
+        ],
+        "candidates_returned": 10,
+        "targets_covered_at_5": null,
+        "targets_covered_at_10": null,
+        "total_targets": null,
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": null,
+        "mrr_at_10": null,
+        "ndcg_at_10": null,
+        "first_relevant_rank": null,
+        "latency_ms": 318.57,
+        "top_5": [
+          {
+            "rank": 1,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "10. The table-to-text models are trained on TITAN",
+            "page_start": 5,
+            "page_end": 6,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.0005047334125265479
+          },
+          {
+            "rank": 2,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "7.1 Prefix Length",
+            "page_start": 7,
+            "page_end": 8,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.0003352935891598463
+          },
+          {
+            "rank": 3,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "100. We use a batch size of 5 for prefix-tuning",
+            "page_start": 13,
+            "page_end": 14,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.00029471819289028645
+          },
+          {
+            "rank": 4,
+            "paper_filename": "prefix_tuning_2021.pdf",
+            "section": "3.2 Encoder-Decoder Architecture",
+            "page_start": 3,
+            "page_end": 4,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.00022718345280736685
+          },
+          {
+            "rank": 5,
+            "paper_filename": "dpr_2020.pdf",
+            "section": "6.1 End-to-end QA System",
+            "page_start": 7,
+            "page_end": 7,
+            "hop_numbers": [
+              1
+            ],
+            "rerank_score": 0.00011672673281282187
+          }
+        ]
+      }
+    ]
+  },
+  "answer_generation_comparison": {
+    "mode": "evidence_only",
+    "single_pass": {
+      "enable_multi_hop": false,
+      "denominators": {
+        "answerable_questions": 7,
+        "non_abstained_answerable": 7,
+        "multi_target_questions": 2,
+        "unanswerable_questions": 1
+      },
+      "deterministic_metrics": {
+        "citation_validity_rate": 1.0,
+        "citation_evidence_support_rate": 0.919,
+        "refusal_accuracy": 1.0,
+        "false_abstention_rate": 0.0,
+        "ground_truth_complete_coverage_rate": 0.8571,
+        "ground_truth_multi_target_complete_rate": 0.5,
+        "runtime_complete_status_rate": 0.8571,
+        "false_complete_rate": 0.0
+      },
+      "coverage_audit_breakdown": {
+        "false_complete_count": 0,
+        "false_complete_cases": [],
+        "false_abstention_count": 0,
+        "false_abstention_cases": [],
+        "incomplete_actual_cases": [
+          "dev-07"
+        ]
+      },
+      "latency_ms": {
+        "mean_ms": 433.06,
+        "median_ms": 404.8,
+        "p95_ms": 592.02
+      }
+    },
+    "multi_hop": {
+      "enable_multi_hop": true,
+      "denominators": {
+        "answerable_questions": 7,
+        "non_abstained_answerable": 7,
+        "multi_target_questions": 2,
+        "unanswerable_questions": 1
+      },
+      "deterministic_metrics": {
+        "citation_validity_rate": 1.0,
+        "citation_evidence_support_rate": 0.919,
+        "refusal_accuracy": 1.0,
+        "false_abstention_rate": 0.0,
+        "ground_truth_complete_coverage_rate": 0.8571,
+        "ground_truth_multi_target_complete_rate": 0.5,
+        "runtime_complete_status_rate": 1.0,
+        "false_complete_rate": 0.1429
+      },
+      "coverage_audit_breakdown": {
+        "false_complete_count": 1,
+        "false_complete_cases": [
+          "dev-07"
+        ],
+        "false_abstention_count": 0,
+        "false_abstention_cases": [],
+        "incomplete_actual_cases": [
+          "dev-07"
+        ]
+      },
+      "latency_ms": {
+        "mean_ms": 479.23,
+        "median_ms": 432.15,
+        "p95_ms": 700.05
+      }
+    },
+    "per_query": {
+      "single_pass": [
+        {
+          "question_id": "dev-01",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 5,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 0.8,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 419.65
+        },
+        {
+          "question_id": "dev-02",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 6,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 1.0,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 398.96
+        },
+        {
+          "question_id": "dev-03",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 5,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 1.0,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 366.14
+        },
+        {
+          "question_id": "dev-04",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 5,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 1.0,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 315.44
+        },
+        {
+          "question_id": "dev-05",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 6,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 0.8333,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 422.46
+        },
+        {
+          "question_id": "dev-06",
+          "category": "comparison",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 2,
+          "total_targets": 2,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 5,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 0.8,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 547.67
+        },
+        {
+          "question_id": "dev-07",
+          "category": "multi_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "partial",
+          "qa_targets_covered": 1,
+          "total_targets": 2,
+          "actual_complete_coverage": false,
+          "false_complete": false,
+          "verified_citation_count": 6,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 1.0,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 469.42
+        },
+        {
+          "question_id": "dev-08",
+          "category": "unanswerable",
+          "answerable": false,
+          "mode": "abstained",
+          "multi_hop_used": false,
+          "coverage_status": "insufficient",
+          "qa_targets_covered": null,
+          "total_targets": null,
+          "actual_complete_coverage": null,
+          "false_complete": null,
+          "verified_citation_count": 0,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": null,
+          "citation_evidence_support_rate": null,
+          "refusal_correct": true,
+          "false_abstention": null,
+          "qa_latency_ms": 524.75
+        }
+      ],
+      "multi_hop": [
+        {
+          "question_id": "dev-01",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 5,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 0.8,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 377.99
+        },
+        {
+          "question_id": "dev-02",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 6,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 1.0,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 382.37
+        },
+        {
+          "question_id": "dev-03",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 5,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 1.0,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 447.58
+        },
+        {
+          "question_id": "dev-04",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 5,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 1.0,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 357.95
+        },
+        {
+          "question_id": "dev-05",
+          "category": "single_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": false,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 1,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 6,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 0.8333,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 342.95
+        },
+        {
+          "question_id": "dev-06",
+          "category": "comparison",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": true,
+          "coverage_status": "complete",
+          "qa_targets_covered": 2,
+          "total_targets": 2,
+          "actual_complete_coverage": true,
+          "false_complete": false,
+          "verified_citation_count": 5,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 0.8,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 721.63
+        },
+        {
+          "question_id": "dev-07",
+          "category": "multi_hop",
+          "answerable": true,
+          "mode": "evidence_only",
+          "multi_hop_used": true,
+          "coverage_status": "complete",
+          "qa_targets_covered": 1,
+          "total_targets": 2,
+          "actual_complete_coverage": false,
+          "false_complete": true,
+          "verified_citation_count": 6,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": 1.0,
+          "citation_evidence_support_rate": 1.0,
+          "refusal_correct": null,
+          "false_abstention": false,
+          "qa_latency_ms": 689.8
+        },
+        {
+          "question_id": "dev-08",
+          "category": "unanswerable",
+          "answerable": false,
+          "mode": "abstained",
+          "multi_hop_used": false,
+          "coverage_status": "insufficient",
+          "qa_targets_covered": null,
+          "total_targets": null,
+          "actual_complete_coverage": null,
+          "false_complete": null,
+          "verified_citation_count": 0,
+          "invalid_citation_count": 0,
+          "citation_validity_rate": null,
+          "citation_evidence_support_rate": null,
+          "refusal_correct": true,
+          "false_abstention": null,
+          "qa_latency_ms": 513.55
+        }
+      ]
+    }
+  }
+}
